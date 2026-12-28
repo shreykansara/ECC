@@ -1,6 +1,6 @@
 ---
 name: dmux-workflows
-description: Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows.
+description: Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Antigravity, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows.
 metadata:
   origin: ECC
 ---
@@ -12,7 +12,7 @@ Orchestrate parallel AI agent sessions using dmux, a tmux pane manager for agent
 ## When to Activate
 
 - Running multiple agent sessions in parallel
-- Coordinating work across Claude Code, Codex, and other harnesses
+- Coordinating work across Antigravity, Codex, and other harnesses
 - Complex tasks that benefit from divide-and-conquer parallelism
 - User says "run in parallel", "split this work", "use dmux", or "multi-agent"
 
@@ -21,7 +21,7 @@ Orchestrate parallel AI agent sessions using dmux, a tmux pane manager for agent
 dmux is a tmux-based orchestration tool that manages AI agent panes:
 - Press `n` to create a new pane with a prompt
 - Press `m` to merge pane output back to the main session
-- Supports: Claude Code, Codex, OpenCode, Cline, Gemini, Qwen
+- Supports: Antigravity, Codex, OpenCode, Cline, Gemini, Qwen
 
 **Install:** Install dmux from its repository after reviewing the package. See [github.com/standardagents/dmux](https://github.com/standardagents/dmux)
 
@@ -85,9 +85,9 @@ Pane 2 (Fixer): "Fix failing tests based on the error output from pane 1"
 Use different AI tools for different tasks:
 
 ```
-Pane 1 (Claude Code): "Review the security of the auth module"
+Pane 1 (Antigravity): "Review the security of the auth module"
 Pane 2 (Codex): "Refactor the utility functions for performance"
-Pane 3 (Claude Code): "Write E2E tests for the checkout flow"
+Pane 3 (Antigravity): "Write E2E tests for the checkout flow"
 ```
 
 ### Pattern 5: Code Review Pipeline
@@ -134,7 +134,7 @@ git merge feat/billing
 |------|-------------|-------------|
 | **dmux** | tmux pane management for agents | Parallel agent sessions |
 | **Superset** | Terminal IDE for 10+ parallel agents | Large-scale orchestration |
-| **Claude Code Task tool** | In-process subagent spawning | Programmatic parallelism within a session |
+| **Antigravity Task tool** | In-process subagent spawning | Programmatic parallelism within a session |
 | **Codex multi-agent** | Built-in agent roles | Codex-specific parallel work |
 
 ## ECC Helper
@@ -142,11 +142,11 @@ git merge feat/billing
 ECC now includes a helper for external tmux-pane orchestration with separate git worktrees:
 
 ```bash
-# Use the configured plugin root or standalone install (~/.claude or
-# $CLAUDE_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
-# export CLAUDE_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
-ECC_ROOT="${CLAUDE_PLUGIN_ROOT:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
-[ -f "$ECC_ROOT/scripts/orchestrate-worktrees.js" ] || { echo "ECC scripts not found in the selected root (set CLAUDE_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
+# Use the configured plugin root or standalone install (~/.gemini/config/plugins/ecc or
+# $ANTIGRAVITY_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
+# export ANTIGRAVITY_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
+ECC_ROOT="${ANTIGRAVITY_PLUGIN_ROOT:-${PLUGIN_ROOT:-$HOME/.gemini/config/plugins/ecc}}"
+[ -f "$ECC_ROOT/scripts/orchestrate-worktrees.js" ] || { echo "ECC scripts not found in the selected root (set ANTIGRAVITY_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
 node "$ECC_ROOT/scripts/orchestrate-worktrees.js" plan.json --execute
 ```
 

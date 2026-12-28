@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.rs"
-  - "**/Cargo.toml"
+trigger: glob
+globs: "**/*.rs,**/Cargo.toml"
 ---
 # Rust Hooks
 
@@ -9,7 +8,7 @@ paths:
 
 ## PostToolUse Hooks
 
-Configure in `~/.claude/settings.json`:
+Configure in `~/.gemini/config/plugins/ecc/hooks.json` (or workspace `.agents/hooks.json`):
 
 - **cargo fmt**: Auto-format `.rs` files after edit
 - **cargo clippy**: Run lint checks after editing Rust files

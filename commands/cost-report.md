@@ -1,17 +1,17 @@
 ---
-description: Generate a local Claude Code cost report from the ECC cost-tracker metrics log. Use for a terminal summary or CSV export of tracked spend; the cost-tracking skill covers the same metrics log for on-demand cost/budget questions asked in conversation.
+description: Generate a local Antigravity cost report from the ECC cost-tracker metrics log. Use for a terminal summary or CSV export of tracked spend; the cost-tracking skill covers the same metrics log for on-demand cost/budget questions asked in conversation.
 argument-hint: "[csv]"
 ---
 
 # Cost Report
 
-Summarize local Claude Code spend by day, model, and session from the metrics
+Summarize local Antigravity spend by day, model, and session from the metrics
 log that ECC's `stop:cost-tracker` hook writes.
 
 ## Where the data lives
 
 The tracker appends one JSON object per session-stop to
-`~/.claude/metrics/costs.jsonl`. Each row is a **cumulative snapshot for that
+`~/.gemini/config/plugins/ecc/metrics/costs.jsonl`. Each row is a **cumulative snapshot for that
 session**, so the report takes the **latest row per `session_id`** and sums
 across sessions (summing every row would multiply-count).
 
@@ -20,7 +20,7 @@ Row schema:
 
 ## What this command does
 
-1. Check that `~/.claude/metrics/costs.jsonl` exists. If it does not, tell the
+1. Check that `~/.gemini/config/plugins/ecc/metrics/costs.jsonl` exists. If it does not, tell the
    user the tracker is not set up yet (it populates after the first session ends
    with the `stop:cost-tracker` hook enabled).
 2. Reduce rows to the latest snapshot per session and aggregate.

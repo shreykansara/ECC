@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.php"
-  - "**/composer.json"
+trigger: glob
+globs: "**/*.php,**/composer.json"
 ---
 # PHP Coding Style
 

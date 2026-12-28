@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.ets"
-  - "**/*.ts"
+trigger: glob
+globs: "**/*.ets,**/*.ts"
 ---
 # HarmonyOS / ArkTS Patterns
 

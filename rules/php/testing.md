@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.php"
-  - "**/phpunit.xml"
-  - "**/phpunit.xml.dist"
-  - "**/composer.json"
+trigger: glob
+globs: "**/*.php,**/phpunit.xml,**/phpunit.xml.dist,**/composer.json"
 ---
 # PHP Testing
 

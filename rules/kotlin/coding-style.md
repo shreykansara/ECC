@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.kt"
-  - "**/*.kts"
+trigger: glob
+globs: "**/*.kt,**/*.kts"
 ---
 # Kotlin Coding Style
 

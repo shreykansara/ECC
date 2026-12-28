@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.go"
-  - "**/go.mod"
-  - "**/go.sum"
+trigger: glob
+globs: "**/*.go,**/go.mod,**/go.sum"
 ---
 # Go Hooks
 
@@ -10,7 +8,7 @@ paths:
 
 ## PostToolUse Hooks
 
-Configure in `~/.claude/settings.json`:
+Configure in `~/.gemini/config/plugins/ecc/hooks.json` (or workspace `.agents/hooks.json`):
 
 - **gofmt/goimports**: Auto-format `.go` files after edit
 - **go vet**: Run static analysis after editing `.go` files

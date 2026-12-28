@@ -21,7 +21,7 @@ Analyze your repository's git history to extract coding patterns and generate SK
 
 1. **Parses Git History** - Analyzes commits, file changes, and patterns
 2. **Detects Patterns** - Identifies recurring workflows and conventions
-3. **Generates SKILL.md** - Creates valid Claude Code skill files
+3. **Generates SKILL.md** - Creates valid Antigravity skill files
 4. **Optionally Creates Instincts** - For the continuous-learning-v2 system
 
 ## Analysis Steps
@@ -64,14 +64,14 @@ Set `skill-name` once; it defaults to the normalized `{repo-name}-patterns`, and
 the same value must be used for the directory and frontmatter. Validate the
 final `skill-name`, then write the generated skill to
 `<output-dir>/<skill-name>/SKILL.md`. The default project root is
-`.claude/skills/`; a global skill uses `~/.claude/skills/`.
+`.claude/skills/`; a global skill uses `~/.gemini/config/plugins/ecc/skills/`.
 
 Discovery depends on the root, not only the filename. A custom `--output` is a
 configured skill root only when the active harness is set up to discover it.
 Otherwise, treat the result as an export-only artifact that must be installed
 into a configured root before it can activate.
 
-The directory form is required for discovery: Claude Code treats
+The directory form is required for discovery: Antigravity treats
 `<name>/SKILL.md` as the skill entrypoint. Keep the directory name and
 frontmatter `name:` identical.
 

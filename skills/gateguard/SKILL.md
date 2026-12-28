@@ -141,18 +141,18 @@ The code questions carry no signal for a `SKILL.md`, a README, a test, or a
 YAML file, so the first-touch gate classifies the target first.
 
 Classification uses the target's path relative to the project root
-(`CLAUDE_PROJECT_DIR`, then the payload `cwd`, then the process directory),
+(`ANTIGRAVITY_PROJECT_DIR`, then the payload `cwd`, then the process directory),
 so a project that lives under, say, `~/work/tests/` does not turn every file
 into a test. A leading `.claude/worktrees/<name>/` is stripped, since a
 worktree mirrors the project, but only when
 `<root>/.claude/worktrees/<name>/.git` exists; otherwise the path stays under
 `.claude`. On Windows-style paths (and any segment containing `::$`), trailing
-dots/spaces and a `:stream` suffix are dropped first, so `CLAUDE.md.` and
-`CLAUDE.md::$DATA` classify as `CLAUDE.md`. Targets outside the root are
+dots/spaces and a `:stream` suffix are dropped first, so `GEMINI.md.` and
+`GEMINI.md::$DATA` classify as `GEMINI.md` / `AGENTS.md`. Targets outside the root are
 classified by their absolute path. The path is lowercased and `/`-separated,
 and the first match wins:
 
-1. **instruction** — basename `CLAUDE.md`, `AGENTS.md`, `AGENT.md`,
+1. **instruction** — basename `GEMINI.md` / `AGENTS.md`, `AGENTS.md`, `AGENT.md`,
    `GEMINI.md`, `SKILL.md`, `copilot-instructions.md`, `.cursorrules`, or
    `.windsurfrules`; any `.mdc` file; a `.md`/`.mdx`/`.txt` file under a
    `.claude`, `agents`, `commands`, `skills`, `rules`, `hooks`, `.cursor`,
@@ -173,7 +173,7 @@ and Write unless noted. Items marked *(search)* carry the suffix
 
 | Class | Questions |
 |---|---|
-| instruction | Name the harness/loader that reads this file (Claude Code, Codex, Cursor, OpenCode, …) and when it loads it · Describe what agent behaviour changes as a result · Confirm no existing instruction, skill, or agent file already covers this *(search)* |
+| instruction | Name the harness/loader that reads this file (Antigravity, Codex, Cursor, OpenCode, …) and when it loads it · Describe what agent behaviour changes as a result · Confirm no existing instruction, skill, or agent file already covers this *(search)* |
 | test | Name what behaviour is under test and which module/function it exercises · Name the existing test file(s) covering this module, or confirm none exist *(search)* |
 | prose (Write) | Name any existing doc this supersedes or duplicates *(search)* · State where it will be linked or referenced from · Explain why a new file rather than editing an existing one |
 | prose (Edit) | List other docs or code that reference the section being changed *(search)* · State what the change corrects or adds |
@@ -233,7 +233,7 @@ denied while they belong to the denied call's assistant batch. These sibling
 denials use the `batch-deny` metric and do not consume another first-touch
 denial from the denial budget.
 
-Claude Code runs a call's hook when the call arrives and writes the assistant
+Antigravity runs a call's hook when the call arrives and writes the assistant
 message to the transcript only after the whole message has streamed, so a
 batch is usually not in the transcript while its hooks run. The gate therefore
 denies later calls whose message id exactly matches the denied call's message,
@@ -366,7 +366,7 @@ An Edit, Write, NotebookEdit, or MultiEdit entry is allowed, with an
 - **Qualifying tools:** `Glob`, `Grep`, `LS`, and Bash/PowerShell command
   segments led by `rg`, `grep`, `egrep`, `fgrep`, `git grep`,
   `git ls-files`, `find`, `fd`, `ls`, `tree`, `Get-ChildItem`, `gci`,
-  `Select-String`, or `sls`. **`Read` never counts** — Claude Code already
+  `Select-String`, or `sls`. **`Read` never counts** — Antigravity already
   requires a Read before an Edit, so it proves nothing extra.
 - **Current human turn:** the turn starts at the latest real user message or
   at a compaction (a compact-summary record or a `compact_boundary` marker),
@@ -464,7 +464,7 @@ An Edit, Write, NotebookEdit, or MultiEdit entry is allowed, with an
   matching still applies. **Edit, MultiEdit, and a Write that overwrites an
   existing file match by stem only.**
 - **Paths:** relative targets and search paths resolve against the tool's
-  `cwd`, then `CLAUDE_PROJECT_DIR`, then the process directory. Comparison is
+  `cwd`, then `ANTIGRAVITY_PROJECT_DIR`, then the process directory. Comparison is
   case-insensitive for Windows paths only. Shell commands are read with bash
   quoting rules, so on Windows an operand credits when spelled `C:/x/src`;
   backslash spellings (`C:\x\src`, quoted or not) and MSYS spellings
@@ -551,7 +551,7 @@ would be identical, so only the first is denied:
 - The window is the **same human turn**. The turn id is the turn-start
   record's own `promptId`, else its `uuid`, else a hash of that record. When
   the turn started before the transcript tail, the id is the `promptId` that
-  every user record in the window agrees on (Claude Code stamps it on the
+  every user record in the window agrees on (Antigravity stamps it on the
   prompt and on every tool result of the turn); if they disagree there is no
   turn id. Only when **no transcript path is available at all** does a gate
   recorded without a turn id match for **120 seconds**; a transcript that is
@@ -573,7 +573,7 @@ would be identical, so only the first is denied:
 ### Canonical path keys
 
 Checked state is keyed on the canonical path: a relative `file_path` resolves
-against the tool's `cwd` (where the tool runs), then `CLAUDE_PROJECT_DIR`,
+against the tool's `cwd` (where the tool runs), then `ANTIGRAVITY_PROJECT_DIR`,
 then the process directory, with `/` separators, lowercased on Windows only.
 `a.py`, `./a.py`, and the absolute path share one first-touch. State files
 written by earlier versions (raw keys) are still honoured.
@@ -710,7 +710,7 @@ For hook-level control, keep using `ECC_DISABLED_HOOKS` with the GateGuard hook 
 #### Glob semantics for `GATEGUARD_EXEMPT_GLOBS`
 
 Patterns match the entire project-relative target path. The project root is
-`CLAUDE_PROJECT_DIR`, falling back to the hook payload's `cwd`, then the hook
+`ANTIGRAVITY_PROJECT_DIR`, falling back to the hook payload's `cwd`, then the hook
 process working directory. Relative globs never exempt targets outside that
 root. Explicit absolute globs match the entire absolute target path and may
 deliberately exempt paths outside the project.

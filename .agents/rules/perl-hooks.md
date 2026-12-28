@@ -1,0 +1,18 @@
+---
+trigger: glob
+globs: "**/*.pl,**/*.pm,**/*.t,**/*.psgi,**/*.cgi"
+---
+# Perl Hooks
+
+> This file extends [common/hooks.md](../common/hooks.md) with Perl-specific content.
+
+## PostToolUse Hooks
+
+Configure in `~/.gemini/config/plugins/ecc/hooks.json` (or workspace `.agents/hooks.json`):
+
+- **perltidy**: Auto-format `.pl` and `.pm` files after edit
+- **perlcritic**: Run lint check after editing `.pm` files
+
+## Warnings
+
+- Warn about `print` in non-script `.pm` files — use `say` or a logging module (e.g., `Log::Any`)

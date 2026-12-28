@@ -1,7 +1,8 @@
 {
   "name": "ecc",
+  "displayName": "ECC (Everything Antigravity)",
   "version": "2.2.3",
-  "description": "Experimental ECC adapter metadata for Antigravity 2.0 and agy CLI; native acceptance pending",
+  "description": "ECC - The Agent Harness Operating System for Antigravity: 72 specialized agents, 329 skills, 99 workflows, lifecycle hooks, rules, and shared memory.",
   "author": {
     "name": "Affaan Mustafa",
     "url": "https://x.com/affaanmustafa"
@@ -9,15 +10,10 @@
   "homepage": "https://ecc.tools",
   "repository": "https://github.com/affaan-m/ECC",
   "license": "MIT",
-  "keywords": [
-    "antigravity",
-    "agy",
-    "agents",
-    "skills",
-    "hooks",
-    "rules",
-    "tdd",
-    "code-review",
-    "security"
+  "logo": "assets/ecc-icon.svg",
+  "suggestedPrompts": [
+    "Plan a new feature using ECC's planner and TDD workflow",
+    "Review my uncommitted changes for security and code quality issues",
+    "Run ECC verification and fix any build or test failures"
   ]
 }

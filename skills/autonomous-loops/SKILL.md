@@ -1,6 +1,6 @@
 ---
 name: autonomous-loops
-description: "Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems. Retained for compatibility only: when new autonomous loop guidance is needed, use continuous-agent-loop instead."
+description: "Patterns and architectures for autonomous Antigravity loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems. Retained for compatibility only: when new autonomous loop guidance is needed, use continuous-agent-loop instead."
 metadata:
   origin: ECC
 ---
@@ -12,7 +12,7 @@ metadata:
 > should be authored there, while this skill remains available to avoid
 > breaking existing workflows.
 
-Patterns, architectures, and reference implementations for running Claude Code autonomously in loops. Covers everything from simple `claude -p` pipelines to full RFC-driven multi-agent DAG orchestration.
+Patterns, architectures, and reference implementations for running Antigravity autonomously in loops. Covers everything from simple `claude -p` pipelines to full RFC-driven multi-agent DAG orchestration.
 
 ## When to Use
 
@@ -46,7 +46,7 @@ From simplest to most sophisticated:
 
 > If you can't figure out a loop like this, it means you can't even drive the LLM to fix your code in interactive mode.
 
-The `claude -p` flag runs Claude Code non-interactively with a prompt, exits when done. Chain calls to build a pipeline:
+The `claude -p` flag runs Antigravity non-interactively with a prompt, exits when done. Chain calls to build a pipeline:
 
 ```bash
 #!/bin/bash
@@ -112,11 +112,11 @@ claude -p --allowedTools "Read,Write,Edit,Bash" "Implement the fixes from securi
 **ECC's built-in persistent loop.** A session-aware REPL that calls `claude -p` synchronously with full conversation history.
 
 ```bash
-# Use the configured plugin root or standalone install (~/.claude or
-# $CLAUDE_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
-# export CLAUDE_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
-ECC_ROOT="${CLAUDE_PLUGIN_ROOT:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
-[ -f "$ECC_ROOT/scripts/claw.js" ] || { echo "ECC scripts not found in the selected root (set CLAUDE_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
+# Use the configured plugin root or standalone install (~/.gemini/config/plugins/ecc or
+# $ANTIGRAVITY_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
+# export ANTIGRAVITY_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
+ECC_ROOT="${ANTIGRAVITY_PLUGIN_ROOT:-${PLUGIN_ROOT:-$HOME/.gemini/config/plugins/ecc}}"
+[ -f "$ECC_ROOT/scripts/claw.js" ] || { echo "ECC scripts not found in the selected root (set ANTIGRAVITY_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
 
 # Start the default session
 node "$ECC_ROOT/scripts/claw.js"
@@ -127,7 +127,7 @@ CLAW_SESSION=my-project CLAW_SKILLS=tdd-workflow,security-review node "$ECC_ROOT
 
 ### How It Works
 
-1. Loads conversation history from `~/.claude/claw/{session}.md`
+1. Loads conversation history from `~/.gemini/config/plugins/ecc/claw/{session}.md`
 2. Each user message is sent to `claude -p` with full history as context
 3. Responses are appended to the session file (Markdown-as-database)
 4. Sessions persist across restarts
@@ -174,7 +174,7 @@ PROMPT 1 (Orchestrator)              PROMPT 2 (Sub-Agents)
    - A snapshot of existing iterations (for uniqueness)
 4. **Wave Management** — For infinite mode, deploys waves of 3-5 agents until context is exhausted
 
-### Implementation via Claude Code Commands
+### Implementation via Antigravity Commands
 
 Create `.claude/commands/infinite.md`:
 
@@ -217,7 +217,7 @@ Don't rely on agents to self-differentiate. The orchestrator **assigns** each ag
 
 ## 4. Continuous Claude PR Loop
 
-**A production-grade shell script** that runs Claude Code in a continuous loop, creating PRs, waiting for CI, and merging automatically. Created by AnandChowdhary (credit: @AnandChowdhary).
+**A production-grade shell script** that runs Antigravity in a continuous loop, creating PRs, waiting for CI, and merging automatically. Created by AnandChowdhary (credit: @AnandChowdhary).
 
 ### Core Loop
 

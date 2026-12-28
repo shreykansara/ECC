@@ -1,11 +1,6 @@
 ---
-paths:
-  - "**/*.cs"
-  - "**/*.csx"
-  - "**/*.csproj"
-  - "**/*.sln"
-  - "**/Directory.Build.props"
-  - "**/Directory.Build.targets"
+trigger: glob
+globs: "**/*.cs,**/*.csx,**/*.csproj,**/*.sln,**/Directory.Build.props,**/Directory.Build.targets"
 ---
 # C# Hooks
 
@@ -13,7 +8,7 @@ paths:
 
 ## PostToolUse Hooks
 
-Configure in `~/.claude/settings.json`:
+Configure in `~/.gemini/config/plugins/ecc/hooks.json` (or workspace `.agents/hooks.json`):
 
 - **dotnet format**: Auto-format edited C# files and apply analyzer fixes
 - **dotnet build**: Verify the solution or project still compiles after edits

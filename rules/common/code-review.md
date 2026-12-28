@@ -1,3 +1,6 @@
+---
+trigger: always_on
+---
 # Code Review Standards
 
 ## Purpose

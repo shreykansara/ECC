@@ -55,7 +55,7 @@ Rules:
   of relative paths to text. Setup commands cannot write content through redirection.
   For example:
     files:
-      ".claude/plans/example.plan.md": |
+      ".agents/plans/example.plan.md": |
         # Plan
         - [ ] step 1
   Paths must remain inside the scenario directory and cannot name `.git` at any depth.

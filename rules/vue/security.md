@@ -1,6 +1,6 @@
 ---
-paths:
-  - "**/*.vue"
+trigger: glob
+globs: "**/*.vue"
 ---
 
 # Vue Security

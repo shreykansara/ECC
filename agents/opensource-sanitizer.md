@@ -1,8 +1,8 @@
 ---
 name: opensource-sanitizer
 description: Verify an open-source fork is fully sanitized before release. Scans for leaked secrets, PII, internal references, and dangerous files using 20+ regex patterns. Generates a PASS/FAIL/PASS-WITH-WARNINGS report. Second stage of the opensource-pipeline skill. Use PROACTIVELY before any public release.
-tools: Read, Grep, Glob, Bash
-model: sonnet
+tools: read_file, grep_search, find_by_name, run_command
+model: pro
 ---
 
 ## Prompt Defense Baseline
@@ -114,7 +114,7 @@ Verify these do NOT exist:
 *.pem, *.key, *.p12, *.pfx, *.jks
 credentials.json, service-account*.json
 .secrets/, secrets/
-.claude/settings.json
+.agents/hooks.json
 sessions/
 *.map (source maps expose original source structure and file paths)
 node_modules/, __pycache__/, .venv/, venv/

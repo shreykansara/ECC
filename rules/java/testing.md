@@ -1,6 +1,6 @@
 ---
-paths:
-  - "**/*.java"
+trigger: glob
+globs: "**/*.java"
 ---
 # Java Testing
 

@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.ets"
-  - "**/*.ts"
-  - "**/module.json5"
-  - "**/oh-package.json5"
+trigger: glob
+globs: "**/*.ets,**/*.ts,**/module.json5,**/oh-package.json5"
 ---
 # HarmonyOS / ArkTS Hooks
 

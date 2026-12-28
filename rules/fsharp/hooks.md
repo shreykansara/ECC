@@ -1,12 +1,6 @@
 ---
-paths:
-  - "**/*.fs"
-  - "**/*.fsx"
-  - "**/*.fsproj"
-  - "**/*.sln"
-  - "**/*.slnx"
-  - "**/Directory.Build.props"
-  - "**/Directory.Build.targets"
+trigger: glob
+globs: "**/*.fs,**/*.fsx,**/*.fsproj,**/*.sln,**/*.slnx,**/Directory.Build.props,**/Directory.Build.targets"
 ---
 # F# Hooks
 
@@ -14,7 +8,7 @@ paths:
 
 ## PostToolUse Hooks
 
-Configure in `~/.claude/settings.json`:
+Configure in `~/.gemini/config/plugins/ecc/hooks.json` (or workspace `.agents/hooks.json`):
 
 - **fantomas**: Auto-format edited F# files
 - **dotnet build**: Verify the solution or project still compiles after edits

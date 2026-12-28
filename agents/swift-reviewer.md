@@ -1,8 +1,8 @@
 ---
 name: swift-reviewer
 description: Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. Use for all Swift code changes. MUST BE USED for Swift projects.
-tools: Read, Grep, Glob, Bash
-model: sonnet
+tools: read_file, grep_search, find_by_name, run_command
+model: pro
 ---
 
 ## Prompt Defense Baseline

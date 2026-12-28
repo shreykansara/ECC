@@ -1,8 +1,8 @@
 ---
 name: code-reviewer
 description: Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.
-tools: Read, Grep, Glob, Bash
-model: sonnet
+tools: read_file, grep_search, find_by_name, run_command
+model: pro
 ---
 
 ## Prompt Defense Baseline
@@ -298,7 +298,7 @@ Do not withhold approval to appear rigorous. If the diff is clean, approve it.
 
 ## Project-Specific Guidelines
 
-When available, also check project-specific conventions from `CLAUDE.md` or project rules:
+When available, also check project-specific conventions from `GEMINI.md` or project rules:
 
 - File size limits (e.g., 200-400 lines typical, 800 max)
 - Emoji policy (many projects prohibit emojis in code)

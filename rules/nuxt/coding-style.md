@@ -1,11 +1,6 @@
 ---
-paths:
-  - "**/nuxt.config.*"
-  - "**/app.config.*"
-  - "**/app.vue"
-  - "**/pages/**"
-  - "**/layouts/**"
-  - "**/middleware/**"
+trigger: glob
+globs: "**/nuxt.config.*,**/app.config.*,**/app.vue,**/pages/**,**/layouts/**,**/middleware/**"
 ---
 
 # Nuxt Coding Style

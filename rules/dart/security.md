@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.dart"
-  - "**/pubspec.yaml"
-  - "**/AndroidManifest.xml"
-  - "**/Info.plist"
+trigger: glob
+globs: "**/*.dart,**/pubspec.yaml,**/AndroidManifest.xml,**/Info.plist"
 ---
 # Dart/Flutter Security
 

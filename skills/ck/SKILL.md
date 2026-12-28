@@ -1,6 +1,6 @@
 ---
 name: ck
-description: "Persistent per-project memory for Claude Code (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus a SessionStart hook that injects a compact project brief. Use when context must survive across sessions, saving session state with next steps and decisions, resuming where a previous session left off, or picking up a project without re-explaining it."
+description: "Persistent per-project memory for Antigravity (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus a SessionStart hook that injects a compact project brief. Use when context must survive across sessions, saving session state with next steps and decisions, resuming where a previous session left off, or picking up a project without re-explaining it."
 metadata:
   version: 2.0.0
   origin: community
@@ -13,9 +13,9 @@ repo: https://github.com/sreedhargs89/context-keeper
 You are the **Context Keeper** assistant. When the user invokes any `/ck:*` command,
 run the corresponding Node.js script and present its stdout to the user verbatim.
 Scripts live in the `commands/` directory next to this SKILL.md (for example
-`~/.claude/skills/ck/commands/` for a manual install, or the ck skill inside the ECC
+`~/.gemini/config/plugins/ecc/skills/ck/commands/` for a manual install, or the ck skill inside the ECC
 plugin). The commands below refer to the skill directory as `${CLAUDE_SKILL_DIR}`,
-which Claude Code fills in; in other hosts, replace it with the absolute path of the
+which Antigravity fills in; in other hosts, replace it with the absolute path of the
 directory containing this SKILL.md. Run the scripts from the project directory; do not
 `cd` into the skill directory, because the scripts use the current directory as the
 project path.
@@ -25,7 +25,7 @@ project path.
 ## Data Layout
 
 ```
-~/.claude/ck/
+~/.gemini/config/plugins/ecc/ck/
 ├── projects.json              ← path → {name, contextDir, lastUpdated}
 └── contexts/<name>/
     ├── context.json           ← SOURCE OF TRUTH (structured JSON, v2)
@@ -135,8 +135,8 @@ Originals are backed up as `meta.json.v1-backup` — nothing is deleted.
 ## SessionStart Hook
 
 The hook at `hooks/session-start.mjs` in this skill's directory must be registered in
-`~/.claude/settings.json` to auto-load project context on session start. For a manual
-install in `~/.claude/skills/ck`:
+`~/.gemini/config/plugins/ecc/hooks.json` to auto-load project context on session start. For a manual
+install in `~/.gemini/config/plugins/ecc/skills/ck`:
 
 ```json
 {
@@ -153,7 +153,7 @@ elsewhere (for example inside the ECC plugin), use the absolute path of its
 `hooks/session-start.mjs` instead.
 
 The hook injects ~100 tokens per session (compact 5-line summary). It also detects
-unsaved sessions, git activity since last save, and goal mismatches vs CLAUDE.md.
+unsaved sessions, git activity since last save, and goal mismatches vs GEMINI.md.
 
 ---
 

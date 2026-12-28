@@ -43,7 +43,7 @@ Preview what will leave the machine before sending it:
 
 ```bash
 ASTRA=""
-for candidate in "${CLAUDE_PLUGIN_ROOT:-$HOME/.claude}/scripts/astra-review.js" \
+for candidate in "${ANTIGRAVITY_PLUGIN_ROOT:-$HOME/.claude}/scripts/astra-review.js" \
                  "./.claude/scripts/astra-review.js" \
                  "$HOME/.claude/scripts/astra-review.js" \
                  "./scripts/astra-review.js"; do   # plugin, project-local, global, the ECC repo itself

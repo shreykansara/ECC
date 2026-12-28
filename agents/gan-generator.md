@@ -1,9 +1,8 @@
 ---
 name: gan-generator
-description: "GAN Harness — Generator agent. Implements features according to the spec, reads evaluator feedback, and iterates until quality threshold is met."
-tools: Read, Write, Edit, Bash, Grep, Glob
-model: sonnet
-color: green
+description: GAN Harness — Generator agent. Implements features according to the spec, reads evaluator feedback, and iterates until quality threshold is met.
+tools: read_file, write_file, edit_file, run_command, grep_search, find_by_name
+model: pro
 ---
 
 ## Prompt Defense Baseline

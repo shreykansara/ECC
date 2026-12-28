@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.py"
-  - "**/*.pyi"
+trigger: glob
+globs: "**/*.py,**/*.pyi"
 ---
 # Python Coding Style
 

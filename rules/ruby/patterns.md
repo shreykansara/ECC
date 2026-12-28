@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.rb"
-  - "**/*.rake"
-  - "**/Gemfile"
-  - "**/app/**/*.erb"
-  - "**/config/routes.rb"
+trigger: glob
+globs: "**/*.rb,**/*.rake,**/Gemfile,**/app/**/*.erb,**/config/routes.rb"
 ---
 # Ruby Patterns
 

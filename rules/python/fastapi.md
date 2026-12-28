@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/app/**/*.py"
-  - "**/fastapi/**/*.py"
-  - "**/*_api.py"
+trigger: glob
+globs: "**/app/**/*.py,**/fastapi/**/*.py,**/*_api.py"
 ---
 # FastAPI Rules
 

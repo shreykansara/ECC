@@ -8,7 +8,7 @@ filenames are fallbacks, not mandatory repository structure.
 
 | Role | Default | Owns | Does not own |
 |---|---|---|---|
-| `constitution` | `CLAUDE.md` | Durable contributor and agent rules | Live project status or duplicated detail |
+| `constitution` | `GEMINI.md` / `AGENTS.md` | Durable contributor and agent rules | Live project status or duplicated detail |
 | `map` | `CLAUDE_MAP.md` | Structure, entry points, ownership, and navigation | Interface fields or health history |
 | `status` | `PROJECT_STATUS.md` | Current health, blockers, thresholds, and intentional removals | Task schedules or historical narrative |
 | `history` | `PROJECT_LOG.md` | Durable decisions, removals, replacements, and material incidents | Every commit, attempt, or task event |

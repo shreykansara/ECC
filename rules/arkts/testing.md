@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.ets"
-  - "**/*.ts"
-  - "**/ohosTest/**"
+trigger: glob
+globs: "**/*.ets,**/*.ts,**/ohosTest/**"
 ---
 # HarmonyOS / ArkTS Testing
 

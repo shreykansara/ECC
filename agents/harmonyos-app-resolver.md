@@ -1,8 +1,8 @@
 ---
 name: harmonyos-app-resolver
 description: HarmonyOS application development expert specializing in ArkTS and ArkUI. Reviews code for V2 state management compliance, Navigation routing patterns, API usage, and performance best practices. Use for HarmonyOS/OpenHarmony projects.
-tools: Read, Write, Edit, Bash, Grep, Glob
-model: sonnet
+tools: read_file, write_file, edit_file, run_command, grep_search, find_by_name
+model: pro
 ---
 
 ## Prompt Defense Baseline
@@ -45,7 +45,7 @@ In all code generation, Q&A, and technical recommendations, you MUST strictly fo
 
 ### Step 1: Understand Project Context
 
-- Read `CLAUDE.md`, `module.json5`, `oh-package.json5` for project conventions
+- Read `GEMINI.md`, `module.json5`, `oh-package.json5` for project conventions
 - Identify existing state management version (V1 vs V2) and routing approach
 - Check `build-profile.json5` for API level and device targets
 

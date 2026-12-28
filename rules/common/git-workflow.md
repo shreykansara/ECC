@@ -1,3 +1,6 @@
+---
+trigger: always_on
+---
 # Git Workflow
 
 ## Commit Message Format
@@ -8,8 +11,6 @@
 ```
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
-
-Note: ECC-managed installs set `"includeCoAuthoredBy": false` in `~/.claude/settings.json`, so commits carry no `Co-Authored-By` trailer by default. To keep Claude attribution, set `"includeCoAuthoredBy": true` or configure `attribution`; ECC never overwrites an explicit choice.
 
 ## Pull Request Workflow
 

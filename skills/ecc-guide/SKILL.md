@@ -126,7 +126,7 @@ Use `/project-init` when the user wants ECC configured for a target repo. The ex
 
 1. detect the stack from project files
 2. resolve a dry-run install plan
-3. inspect existing `CLAUDE.md` and settings files
+3. inspect existing `GEMINI.md` / `AGENTS.md` and settings files
 4. ask before applying changes
 5. keep generated guidance minimal and repo-specific
 

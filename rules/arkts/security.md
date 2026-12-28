@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.ets"
-  - "**/*.ts"
-  - "**/module.json5"
+trigger: glob
+globs: "**/*.ets,**/*.ts,**/module.json5"
 ---
 # HarmonyOS / ArkTS Security
 

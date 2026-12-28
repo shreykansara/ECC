@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.fs"
-  - "**/*.fsx"
-  - "**/*.fsproj"
-  - "**/appsettings*.json"
+trigger: glob
+globs: "**/*.fs,**/*.fsx,**/*.fsproj,**/appsettings*.json"
 ---
 # F# Security
 

@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.cs"
-  - "**/*.csx"
-  - "**/*.csproj"
+trigger: glob
+globs: "**/*.cs,**/*.csx,**/*.csproj"
 ---
 # C# Testing
 

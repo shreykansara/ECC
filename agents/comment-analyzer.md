@@ -1,8 +1,8 @@
 ---
 name: comment-analyzer
 description: Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.
-model: haiku
-tools: Read, Grep, Glob
+model: flash
+tools: read_file, grep_search, find_by_name
 ---
 
 ## Prompt Defense Baseline

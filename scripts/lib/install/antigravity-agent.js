@@ -81,10 +81,47 @@ function splitFrontmatter(source, label) {
   };
 }
 
+const ANTIGRAVITY_NATIVE_TOOLS = new Set([
+  'read_file',
+  'write_file',
+  'edit_file',
+  'grep_search',
+  'find_by_name',
+  'run_command',
+  'search_web',
+  'read_url_content',
+  'invoke_subagent',
+  'view_file',
+  'write_to_file',
+  'replace_file_content',
+  'multi_replace_file_content',
+]);
+
+const CLI_TO_EDITOR_TOOLS = Object.freeze({
+  read_file: 'view_file',
+  write_file: 'write_to_file',
+  edit_file: 'replace_file_content',
+  run_command: 'run_command',
+  search_web: 'search_web',
+});
+
 function normalizeToolNames(value, toolMap = CLI_TOOL_NAMES) {
-  return [...new Set(normalizeAgentTools(value)
-    .filter(name => Object.hasOwn(toolMap, name))
-    .map(name => toolMap[name]))];
+  const isEditor = toolMap === EDITOR_TOOL_NAMES;
+  const mapped = [];
+  for (const name of normalizeAgentTools(value)) {
+    if (Object.hasOwn(toolMap, name)) {
+      mapped.push(toolMap[name]);
+    } else if (isEditor) {
+      if (Object.hasOwn(CLI_TO_EDITOR_TOOLS, name)) {
+        mapped.push(CLI_TO_EDITOR_TOOLS[name]);
+      } else if (Object.values(EDITOR_TOOL_NAMES).includes(name)) {
+        mapped.push(name);
+      }
+    } else if (ANTIGRAVITY_NATIVE_TOOLS.has(name) || name.startsWith('mcp__')) {
+      mapped.push(name);
+    }
+  }
+  return [...new Set(mapped)];
 }
 
 function adaptAntigravityAgent(source, label = '<unknown>', options = {}) {

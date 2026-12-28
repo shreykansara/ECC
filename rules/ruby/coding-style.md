@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.rb"
-  - "**/*.rake"
-  - "**/Gemfile"
-  - "**/*.gemspec"
-  - "**/config.ru"
+trigger: glob
+globs: "**/*.rb,**/*.rake,**/Gemfile,**/*.gemspec,**/config.ru"
 ---
 # Ruby Coding Style
 

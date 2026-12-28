@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.component.ts"
-  - "**/*.component.html"
-  - "**/*.service.ts"
-  - "**/*.store.ts"
-  - "**/*.routes.ts"
+trigger: glob
+globs: "**/*.component.ts,**/*.component.html,**/*.service.ts,**/*.store.ts,**/*.routes.ts"
 ---
 # Angular Patterns
 

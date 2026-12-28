@@ -23,7 +23,11 @@ const GEMINI_PATH = path.join(ROOT, '.gemini', 'GEMINI.md');
 const README_ZH_CN_PATH = path.join(ROOT, 'README.zh-CN.md');
 const DOCS_ZH_CN_README_PATH = path.join(ROOT, 'docs', 'zh-CN', 'README.md');
 const DOCS_ZH_CN_AGENTS_PATH = path.join(ROOT, 'docs', 'zh-CN', 'AGENTS.md');
-const PLUGIN_JSON_PATH = path.join(ROOT, '.claude-plugin', 'plugin.json');
+const CLAUDE_PLUGIN_JSON_PATH = path.join(ROOT, '.claude-plugin', 'plugin.json');
+const ANTIGRAVITY_PLUGIN_JSON_PATH = path.join(ROOT, '.antigravity-plugin', 'plugin.json');
+const PLUGIN_JSON_PATH = fs.existsSync(CLAUDE_PLUGIN_JSON_PATH)
+  ? CLAUDE_PLUGIN_JSON_PATH
+  : ANTIGRAVITY_PLUGIN_JSON_PATH;
 const MARKETPLACE_JSON_PATH = path.join(ROOT, '.claude-plugin', 'marketplace.json');
 const WRITE_MODE = process.argv.includes('--write');
 
@@ -411,7 +415,7 @@ function parseCatalogDescriptionExpectations(content, source, getDescription) {
     throw new Error(`${source} is missing the catalog count description`);
   }
 
-  const match = description.match(/(\d+)\s+agents,\s+(\d+)\s+skills,\s+(\d+)\s+legacy command shims?/i);
+  const match = description.match(/(\d+)\s+(?:specialized\s+)?agents,\s+(\d+)\s+skills,\s+(\d+)\s+(?:legacy command shims?|workflows?)/i);
   if (!match) {
     throw new Error(`${source} is missing the catalog count description`);
   }
@@ -627,7 +631,7 @@ function syncCatalogDescription(content, catalog, source, getDescription, setDes
 
   const nextDescription = replaceOrThrow(
     description,
-    /(\d+)(\s+agents,\s+)(\d+)(\s+skills,\s+)(\d+)(\s+legacy command shims?)/i,
+    /(\d+)(\s+(?:specialized\s+)?agents,\s+)(\d+)(\s+skills,\s+)(\d+)(\s+(?:legacy command shims?|workflows?))/i,
     catalogCountReplacer(catalog, 6, [1, 3, 5]),
     source
   );
@@ -648,6 +652,9 @@ function createDocumentSpecs(paths = {}) {
     marketplaceJsonPath = MARKETPLACE_JSON_PATH,
   } = paths;
 
+  const pluginLabel = fs.existsSync(path.join(path.dirname(path.dirname(pluginJsonPath)), '.claude-plugin', 'plugin.json'))
+    ? '.claude-plugin/plugin.json description'
+    : '.antigravity-plugin/plugin.json description';
   return [
     {
       filePath: readmePath,
@@ -688,18 +695,18 @@ function createDocumentSpecs(paths = {}) {
       filePath: pluginJsonPath,
       parseExpectations: content => parseCatalogDescriptionExpectations(
         content,
-        '.claude-plugin/plugin.json description',
+        pluginLabel,
         parsed => parsed.description
       ),
       syncContent: (content, catalog) => syncCatalogDescription(
         content,
         catalog,
-        '.claude-plugin/plugin.json description',
+        pluginLabel,
         parsed => parsed.description,
         (parsed, description) => ({ ...parsed, description })
       ),
     },
-    {
+    ...(fs.existsSync(marketplaceJsonPath) ? [{
       filePath: marketplaceJsonPath,
       parseExpectations: content => parseCatalogDescriptionExpectations(
         content,
@@ -719,11 +726,13 @@ function createDocumentSpecs(paths = {}) {
           ],
         })
       ),
-    },
+    }] : []),
   ];
 }
 
 function createDocumentSpecsForRoot(root) {
+  const claudePlugin = path.join(root, '.claude-plugin', 'plugin.json');
+  const agyPlugin = path.join(root, '.antigravity-plugin', 'plugin.json');
   return createDocumentSpecs({
     readmePath: path.join(root, 'README.md'),
     agentsPath: path.join(root, 'AGENTS.md'),
@@ -732,7 +741,7 @@ function createDocumentSpecsForRoot(root) {
     zhRootReadmePath: path.join(root, 'README.zh-CN.md'),
     zhDocsReadmePath: path.join(root, 'docs', 'zh-CN', 'README.md'),
     zhDocsAgentsPath: path.join(root, 'docs', 'zh-CN', 'AGENTS.md'),
-    pluginJsonPath: path.join(root, '.claude-plugin', 'plugin.json'),
+    pluginJsonPath: fs.existsSync(claudePlugin) ? claudePlugin : agyPlugin,
     marketplaceJsonPath: path.join(root, '.claude-plugin', 'marketplace.json'),
   });
 }

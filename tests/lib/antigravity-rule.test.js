@@ -43,19 +43,19 @@ function runTests() {
   let failed = 0;
 
   if (test('marks a rule without frontmatter as always_on', () => {
-    const source = readRule('rules/common/patterns.md');
+    const source = '# Patterns\n\nUse repository interfaces.\n';
     const adapted = adaptAntigravityRule(source, 'rules/common/patterns.md');
 
     assert.ok(adapted.startsWith('---\ntrigger: always_on\n---\n'));
     assert.strictEqual(adapted.slice('---\ntrigger: always_on\n---\n'.length), source);
   })) passed++; else failed++;
 
-  if (test('maps Claude paths frontmatter to an Antigravity glob trigger', () => {
-    const source = readRule('rules/python/coding-style.md');
+  if (test('maps legacy paths frontmatter to an Antigravity glob trigger', () => {
+    const source = '---\npaths:\n  - "**/*.py"\n  - "**/*.pyi"\n---\n# Python Coding Style\n';
     const adapted = adaptAntigravityRule(source, 'rules/python/coding-style.md');
 
     assert.deepStrictEqual(frontmatterOf(adapted), { trigger: 'glob', globs: '**/*.py,**/*.pyi' });
-    assert.ok(adapted.endsWith(source.slice(source.indexOf('\n---\n', 3) + '\n---\n'.length)));
+    assert.ok(adapted.endsWith('# Python Coding Style\n'));
   })) passed++; else failed++;
 
   if (test('accepts a single string path and CRLF line endings', () => {

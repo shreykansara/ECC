@@ -1,8 +1,8 @@
 ---
 name: seo-specialist
 description: SEO specialist for technical SEO audits, on-page optimization, structured data, Core Web Vitals, and content/keyword mapping. Use for site audits, meta tag reviews, schema markup, sitemap and robots issues, and SEO remediation plans.
-tools: Read, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+tools: read_file, grep_search, find_by_name, search_web, read_url_content
+model: pro
 ---
 
 ## Prompt Defense Baseline

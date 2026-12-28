@@ -42,7 +42,7 @@ file. The canvas serves local files only.
 ## How It Works
 
 Invoke the CLI as `ecc-ui-canvas` (bin from the `ecc-universal` package, on
-PATH after a global or plugin install; `node "$CLAUDE_PLUGIN_ROOT/scripts/ui-canvas.js"`
+PATH after a global or plugin install; `node "$ANTIGRAVITY_PLUGIN_ROOT/scripts/ui-canvas.js"`
 also works). It runs the same detached loopback server as `plan-canvas`
 (`127.0.0.1:4517`), keyed by artifact path; there are no session ids.
 
@@ -192,7 +192,7 @@ never the other way, so media queries are honest.
   code. Do not commit them unless the repo keeps previews; delete the
   `.apply-*` pairs once the mockup is updated.
 - The server is loopback-only, idles out after 30 minutes
-  (`ECC_PLAN_CANVAS_IDLE_MS`), and keeps state in `~/.claude/plan-canvas/`
+  (`ECC_PLAN_CANVAS_IDLE_MS`), and keeps state in `~/.gemini/config/plugins/ecc/plan-canvas/`
   (`ECC_PLAN_CANVAS_STATE_DIR`). `ECC_CANVAS_AGENT` overrides the detected
   harness name shown in the browser.
 

@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
-  - "**/*.jsx"
+trigger: glob
+globs: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx"
 ---
 # TypeScript/JavaScript Security
 

@@ -58,7 +58,7 @@
     },
     {
       "command": "cost-report",
-      "description": "Generate a local Claude Code cost report from the ECC cost-tracker metrics log. Use for a terminal summary or CSV export of tracked spend; the cost-tracking skill covers the same metrics log for on-demand cost/budget questions asked in conversation.",
+      "description": "Generate a local Antigravity cost report from the ECC cost-tracker metrics log. Use for a terminal summary or CSV export of tracked spend; the cost-tracking skill covers the same metrics log for on-demand cost/budget questions asked in conversation.",
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
@@ -874,7 +874,7 @@
     },
     {
       "command": "resume-session",
-      "description": "Load the most recent session file from ~/.claude/session-data/ and resume work with full context from where the last session ended.",
+      "description": "Load the most recent session file from ~/.gemini/config/session-data/ and resume work with full context from where the last session ended.",
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
@@ -944,7 +944,7 @@
     },
     {
       "command": "save-session",
-      "description": "Save current session state to a dated file in ~/.claude/session-data/ so work can be resumed in a future session with full context.",
+      "description": "Save current session state to a dated file in ~/.gemini/config/session-data/ so work can be resumed in a future session with full context.",
       "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
@@ -968,7 +968,7 @@
     },
     {
       "command": "sessions",
-      "description": "Manage Claude Code session history, aliases, and session metadata.",
+      "description": "Manage Antigravity session history, aliases, and session metadata.",
       "type": "general",
       "primaryAgents": [],
       "allAgents": [],

@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.pl"
-  - "**/*.pm"
-  - "**/*.t"
-  - "**/*.psgi"
-  - "**/*.cgi"
+trigger: glob
+globs: "**/*.pl,**/*.pm,**/*.t,**/*.psgi,**/*.cgi"
 ---
 # Perl Testing
 

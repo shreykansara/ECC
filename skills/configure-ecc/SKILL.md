@@ -1,6 +1,6 @@
 ---
 name: configure-ecc
-description: "Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Claude Code, use Codex's native plugin lifecycle, or install the project surface under ./.kimi-code, then preview, apply, and verify. Use when installing, updating, reconfiguring, or repairing an ECC installation, changing hook profiles, or moving ECC between install scopes."
+description: "Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Antigravity, use Codex's native plugin lifecycle, or install the project surface under ./.kimi-code, then preview, apply, and verify. Use when installing, updating, reconfiguring, or repairing an ECC installation, changing hook profiles, or moving ECC between install scopes."
 metadata:
   origin: ECC
 ---
@@ -18,7 +18,7 @@ commands below instead.
 
 ## Route by the current harness
 
-- In Claude Code, use the full scope-and-hook wizard below.
+- In Antigravity, use the full scope-and-hook wizard below.
 - In Codex, use Codex's native plugin lifecycle. Do not offer Claude scopes or
   map ECC's four Claude hook profiles onto Codex.
 - In Kimi, install the project surface under `./.kimi-code`. Kimi does not
@@ -29,7 +29,7 @@ commands below instead.
 This skill is a post-install reconfiguration path. It cannot intercept or
 replace a provider's built-in first-install UI.
 
-## Claude Code: run the full conversational wizard
+## Antigravity: run the full conversational wizard
 
 ### 1. Inventory without changing anything
 
@@ -77,14 +77,14 @@ Prefer the plugin-bundled setup script. Substitute the two selected values and
 include `--move-scope` only for a scope migration:
 
 ```bash
-node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
+node "$ANTIGRAVITY_PLUGIN_ROOT/scripts/setup.js" --target antigravity-home \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
-If `$CLAUDE_PLUGIN_ROOT` is unavailable, use the published npm package:
+If `$ANTIGRAVITY_PLUGIN_ROOT` is unavailable, use the published npm package:
 
 ```bash
-npx --yes --package ecc-universal ecc setup --mode claude-plugin \
+npx --yes --package ecc-universal ecc setup --target antigravity-home \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
@@ -99,14 +99,14 @@ After confirmation, rerun the same route without `--dry-run`. Keep every choice
 explicit and request JSON so success can be checked deterministically:
 
 ```bash
-node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
+node "$ANTIGRAVITY_PLUGIN_ROOT/scripts/setup.js" --target antigravity-home \
   --scope <scope> --hooks <hooks> [--move-scope] --yes --json
 ```
 
 Fallback:
 
 ```bash
-npx --yes --package ecc-universal ecc setup --mode claude-plugin \
+npx --yes --package ecc-universal ecc setup --target antigravity-home \
   --scope <scope> --hooks <hooks> [--move-scope] --yes --json
 ```
 
@@ -120,7 +120,7 @@ claude plugin list --json
 ```
 
 Continue only when exactly one enabled `ecc@ecc` entry exists at the selected
-scope. When `$CLAUDE_PLUGIN_ROOT` is available, pass the successful setup
+scope. When `$ANTIGRAVITY_PLUGIN_ROOT` is available, pass the successful setup
 `action` (`installed`, `updated`, `migrated`, `resumed`, or
 `already-migrated`) to the bundled renderer:
 
@@ -129,13 +129,13 @@ Before invoking it, require the provider-reported version to match
 version text instead of interpolating it into a shell command.
 
 ```bash
-node -e 'const { renderTerminalWelcome } = require(process.env.CLAUDE_PLUGIN_ROOT + "/scripts/lib/terminal-welcome"); process.stdout.write(renderTerminalWelcome({ action: process.argv[1], version: process.argv[2], color: process.stdout.isTTY }));' "<action>" "<installed-version>"
+node -e 'const { renderTerminalWelcome } = require((process.env.ANTIGRAVITY_PLUGIN_ROOT || process.env.PLUGIN_ROOT) + "/scripts/lib/terminal-welcome"); process.stdout.write(renderTerminalWelcome({ action: process.argv[1], version: process.argv[2], color: process.stdout.isTTY }));' "<action>" "<installed-version>"
 ```
 
 Render the welcome exactly once. On failure, dry-run, cancellation, a scope or
 hook mismatch, or unverifiable state, do not render it; report the error and
 recovery instead. After verified changes, tell the user to run
-`/reload-plugins` or restart Claude Code.
+`/reload-plugins` or restart Antigravity.
 
 ## Codex: use the native plugin lifecycle
 

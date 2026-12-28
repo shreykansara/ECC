@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.spec.ts"
-  - "**/*.test.ts"
+trigger: glob
+globs: "**/*.spec.ts,**/*.test.ts"
 ---
 # Angular Testing
 

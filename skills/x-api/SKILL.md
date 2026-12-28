@@ -82,7 +82,7 @@ oauth = OAuth1Session(
 ```python
 resp = oauth.post(
     "https://api.x.com/2/tweets",
-    json={"text": "Hello from Claude Code"}
+    json={"text": "Hello from Antigravity"}
 )
 resp.raise_for_status()
 tweet_id = resp.json()["data"]["id"]

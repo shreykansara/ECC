@@ -467,7 +467,7 @@ flox edit -f "$tmp_manifest"
 flox activate -- jq '.results[]' data.json
 ```
 
-This makes Flox a natural fit for any workflow where Claude Code or other AI agents need to bootstrap project tooling on the fly.
+This makes Flox a natural fit for any workflow where Antigravity or other AI agents need to bootstrap project tooling on the fly.
 
 ## Debugging
 
@@ -486,7 +486,7 @@ flox search <package> --all       # Broader package search (case-sensitive)
 
 ## Related Skills
 
-The following skills are available as part of the [Flox Claude Code plugin](https://github.com/flox/flox-skills) for deeper integration:
+The following skills are available as part of the [Flox Antigravity plugin](https://github.com/flox/flox-skills) for deeper integration:
 
 - **flox** — Environments, services and databases, builds and packaging, containers, FloxHub publishing, environment composition and sharing, and CUDA/GPU development
 - **floxify** — Onboard an existing repo to Flox by detecting its runtimes, services, and build tools

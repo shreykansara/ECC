@@ -6,7 +6,7 @@ metadata:
   origin: ECC
 ---
 
-# Delivery Gate — Mechanical Quality Gate for Claude Code
+# Delivery Gate — Mechanical Quality Gate for Antigravity
 
 A **Stop hook** that checks three things before Claude can finish a session, using only **deterministic checks** — file modification timestamps, disk usage, and regex patterns on the transcript text. No AI inference.
 
@@ -28,11 +28,11 @@ This is the same pattern as CI pipeline gates — automated, deterministic check
 
 Rationalization detection warns about patterns like "skip tests for now" and "pre-existing bug" — surface signals that thinking may have been cut short. It never blocks on its own, because regex heuristics can false-positive. The blocking conditions are: disk critical (any session), or, on a complex task (>=3 Edit/Write calls), `>=3 learning libs stale` OR `growth-log` specifically stale. If the project memory directory does not exist, the learning-library checks are skipped: the hook only warns that it cannot verify learning capture, and a complex task is not blocked (the disk checks still apply).
 
-The hook blocks a given Stop at most once. When Claude Code re-runs it with `stop_hook_active: true` (Claude already continued once because of this hook), it exits 0, so a condition the agent cannot fix (such as low disk space) cannot trap the session in an endless loop.
+The hook blocks a given Stop at most once. When Antigravity re-runs it with `stop_hook_active: true` (Claude already continued once because of this hook), it exits 0, so a condition the agent cannot fix (such as low disk space) cannot trap the session in an endless loop.
 
 ## Why
 
-Claude Code's built-in checks cover code quality (build → type → lint → test). But there's a different failure mode: the agent produces working code while the **session hygiene was neglected** — learning not captured, rationalized shortcuts, disk running out silently.
+Antigravity's built-in checks cover code quality (build → type → lint → test). But there's a different failure mode: the agent produces working code while the **session hygiene was neglected** — learning not captured, rationalized shortcuts, disk running out silently.
 
 Over many sessions of "ship and forget," the human hasn't grown. This hook enforces the habit: complex task → must touch learning libraries.
 
@@ -41,18 +41,18 @@ Over many sessions of "ship and forget," the human hasn't grown. This hook enfor
 From the ECC repository root:
 
 ```bash
-mkdir -p ~/.claude/scripts
-cp skills/delivery-gate/hooks/quality-gate.py ~/.claude/scripts/
+mkdir -p ~/.gemini/config/plugins/ecc/scripts
+cp skills/delivery-gate/hooks/quality-gate.py ~/.gemini/config/plugins/ecc/scripts/
 ```
 
-Add to `~/.claude/settings.json`:
+Add to `~/.gemini/config/plugins/ecc/hooks.json`:
 ```json
 {
   "hooks": {
     "Stop": [{
       "hooks": [{
         "type": "command",
-        "command": "python3 ~/.claude/scripts/quality-gate.py",
+        "command": "python3 ~/.gemini/config/plugins/ecc/scripts/quality-gate.py",
         "timeout": 5
       }]
     }]
@@ -62,7 +62,7 @@ Add to `~/.claude/settings.json`:
 
 ## Learning Libraries
 
-Create these files in your project's memory directory (`~/.claude/projects/<encoded-project-path>/memory/`, where every non-alphanumeric character of the project path becomes `-`). The hook checks which of them were updated today:
+Create these files in your project's memory directory (`~/.gemini/config/plugins/ecc/projects/<encoded-project-path>/memory/`, where every non-alphanumeric character of the project path becomes `-`). The hook checks which of them were updated today:
 
 ```
 memory/

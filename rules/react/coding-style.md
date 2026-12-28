@@ -1,11 +1,6 @@
 ---
-paths:
-  - "**/*.tsx"
-  - "**/*.jsx"
-  - "**/components/**/*.ts"
-  - "**/components/**/*.js"
-  - "**/hooks/**/*.ts"
-  - "**/hooks/**/*.js"
+trigger: glob
+globs: "**/*.tsx,**/*.jsx,**/components/**/*.ts,**/components/**/*.js,**/hooks/**/*.ts,**/hooks/**/*.js"
 ---
 # React Coding Style
 

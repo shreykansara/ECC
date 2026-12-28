@@ -1,9 +1,8 @@
 ---
 name: gan-planner
-description: "GAN Harness — Planner agent. Expands a one-line prompt into a full product specification with features, sprints, evaluation criteria, and design direction."
-tools: Read, Write, Grep, Glob
-model: sonnet
-color: purple
+description: GAN Harness — Planner agent. Expands a one-line prompt into a full product specification with features, sprints, evaluation criteria, and design direction.
+tools: read_file, write_file, grep_search, find_by_name
+model: pro
 ---
 
 ## Prompt Defense Baseline

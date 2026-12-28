@@ -1,16 +1,13 @@
 ---
-paths:
-  - "**/nuxt.config.*"
-  - "**/app.config.*"
-  - "**/server/**/*.ts"
-  - "**/*.vue"
+trigger: glob
+globs: "**/nuxt.config.*,**/app.config.*,**/server/**/*.ts,**/*.vue"
 ---
 
 # Nuxt Hooks
 
 > This file extends [common/hooks.md](../common/hooks.md) with Nuxt specific content.
 
-These are Claude Code harness hooks for Nuxt work. They run via the harness, not Claude.
+These are Antigravity lifecycle hooks for Nuxt work. They run via the harness.
 
 ## Typecheck
 

@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.fs"
-  - "**/*.fsx"
+trigger: glob
+globs: "**/*.fs,**/*.fsx"
 ---
 # F# Patterns
 

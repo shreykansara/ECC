@@ -1,8 +1,8 @@
 ---
 name: type-design-analyzer
 description: Analyze type design for encapsulation, invariant expression, usefulness, and enforcement.
-model: sonnet
-tools: Read, Grep, Glob
+model: pro
+tools: read_file, grep_search, find_by_name
 ---
 
 ## Prompt Defense Baseline

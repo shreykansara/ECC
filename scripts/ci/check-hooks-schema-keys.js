@@ -48,6 +48,59 @@ const LOADER_KEY_SETS = [
   },
 ];
 
+const ANTIGRAVITY_SPEC_KEYS = ['enabled', 'SessionStart', 'PreToolUse', 'PostToolUse', 'PreInvocation', 'PostInvocation', 'Stop'];
+const ANTIGRAVITY_GROUP_KEYS = ['matcher', 'hooks'];
+const ANTIGRAVITY_HANDLER_KEYS = ['type', 'command', 'timeout'];
+
+function findAntigravityUnknownKeys(data, fileLabel) {
+  const findings = [];
+  for (const [hookName, spec] of Object.entries(data)) {
+    if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+      findings.push(`${fileLabel}: hook "${hookName}" must be an object`);
+      continue;
+    }
+    for (const key of Object.keys(spec)) {
+      if (!ANTIGRAVITY_SPEC_KEYS.includes(key)) {
+        findings.push(`${fileLabel}: ${hookName} key "${key}" is not in the Antigravity documented set`);
+      }
+    }
+    for (const eventType of ['PreToolUse', 'PostToolUse']) {
+      const groups = spec[eventType];
+      if (!Array.isArray(groups)) continue;
+      groups.forEach((group, groupIndex) => {
+        if (!group || typeof group !== 'object' || Array.isArray(group)) return;
+        for (const key of Object.keys(group)) {
+          if (!ANTIGRAVITY_GROUP_KEYS.includes(key)) {
+            findings.push(`${fileLabel}: ${hookName}.${eventType}[${groupIndex}] key "${key}" is not in the Antigravity documented set`);
+          }
+        }
+        if (!Array.isArray(group.hooks)) return;
+        group.hooks.forEach((handler, handlerIndex) => {
+          if (!handler || typeof handler !== 'object' || Array.isArray(handler)) return;
+          for (const key of Object.keys(handler)) {
+            if (!ANTIGRAVITY_HANDLER_KEYS.includes(key)) {
+              findings.push(`${fileLabel}: ${hookName}.${eventType}[${groupIndex}].hooks[${handlerIndex}] key "${key}" is not in the Antigravity documented set`);
+            }
+          }
+        });
+      });
+    }
+    for (const eventType of ['SessionStart', 'PreInvocation', 'PostInvocation', 'Stop']) {
+      const handlers = spec[eventType];
+      if (!Array.isArray(handlers)) continue;
+      handlers.forEach((handler, handlerIndex) => {
+        if (!handler || typeof handler !== 'object' || Array.isArray(handler)) return;
+        for (const key of Object.keys(handler)) {
+          if (!ANTIGRAVITY_HANDLER_KEYS.includes(key)) {
+            findings.push(`${fileLabel}: ${hookName}.${eventType}[${handlerIndex}] key "${key}" is not in the Antigravity documented set`);
+          }
+        }
+      });
+    }
+  }
+  return findings;
+}
+
 /**
  * Collect every key outside the documented set for one parsed hooks config.
  *
@@ -56,8 +109,11 @@ const LOADER_KEY_SETS = [
  * @returns {string[]} human-readable findings
  */
 function findUnknownKeys(data, keySet) {
-  const findings = [];
   const fileLabel = path.basename(keySet.file);
+  if (keySet.label === 'Claude Code' && !Object.hasOwn(data, 'hooks') && !Object.hasOwn(data, '$schema')) {
+    return findAntigravityUnknownKeys(data, fileLabel);
+  }
+  const findings = [];
 
   for (const key of Object.keys(data)) {
     if (!keySet.rootKeys.includes(key)) {

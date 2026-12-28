@@ -20,7 +20,10 @@ function canonicalPathKey(filePath, data) {
 /** Resolve a target to the file the tool will touch. */
 // see docs/gateguard/design-notes.md#target-resolution
 function resolveTargetPath(filePath, data) {
-  const base = (data && data.cwd) || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  const base = (data && data.cwd)
+    || process.env.ANTIGRAVITY_PROJECT_DIR
+    || process.env.CLAUDE_PROJECT_DIR
+    || process.cwd();
   if (typeof base !== 'string' || typeof filePath !== 'string') return null;
   const isWin = WINDOWS_PATH_PATTERN.test(base) || WINDOWS_PATH_PATTERN.test(filePath);
   const paths = isWin ? path.win32 : path.posix;
@@ -41,7 +44,7 @@ const INSTRUCTION_BASENAMES = new Set([
   '.windsurfrules'
 ]);
 const INSTRUCTION_ANYWHERE_EXTS = new Set(['.mdc']);
-const INSTRUCTION_DIRS = new Set(['.claude', 'agents', 'commands', 'skills', 'rules', 'hooks', '.cursor', '.codex', '.opencode']);
+const INSTRUCTION_DIRS = new Set(['.agents', '.gemini', '.claude', 'agents', 'commands', 'skills', 'rules', 'hooks', '.cursor', '.codex', '.opencode']);
 const INSTRUCTION_EXTS = new Set(['.md', '.mdx', '.txt']);
 const TEST_DIRS = new Set(['tests', 'test', '__tests__']);
 const TEST_BASENAME_PATTERN = /\.(test|spec)\.|^test_.*\.py$|_test\.(py|go)$/;

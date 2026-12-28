@@ -21,7 +21,7 @@ If no PR is specified, review the current branch's PR. On GitLab, the argument i
      - Read MR metadata as JSON (`glab mr view <iid> --repo <project-url> --output json`), recording `project_id`, `iid`, `sha`, `diff_refs.head_sha` and `changes_count`. Inspect `glab api --hostname <host> --paginate "projects/<project-id>/merge_requests/<iid>/diffs"` for all file entries, including `collapsed` and `too_large`; count total entries across all pages, not one page, and require that total to equal the numeric, uncapped `changes_count`.
      - If metadata is missing, capped, mismatched, any patch content is omitted, or any diff entry is `collapsed` or `too_large`, stop and report incomplete coverage instead of a complete-review verdict. Require `diff_refs.head_sha` to equal `sha`, then recheck the MR head after fetching; restart if it changed. Keep the user's checkout untouched.
 2. Find project guidance:
-   - look for `CLAUDE.md`, lint config, TypeScript config, repo conventions
+   - look for `GEMINI.md` / `AGENTS.md`, lint config, TypeScript config, repo conventions
 3. Run specialized review agents:
    - give each agent the diff from step 1 as its review input; do not let an agent substitute local `git diff` output
    - `code-reviewer`

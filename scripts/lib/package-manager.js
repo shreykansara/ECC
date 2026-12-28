@@ -174,7 +174,7 @@ function getPackageManager(options = {}) {
   const { projectDir = process.cwd() } = options;
 
   // 1. Check environment variable
-  const envPm = process.env.CLAUDE_PACKAGE_MANAGER;
+  const envPm = process.env.ECC_PACKAGE_MANAGER || process.env.CLAUDE_PACKAGE_MANAGER;
   if (isSupportedPackageManager(envPm)) {
     return {
       name: envPm,
@@ -183,21 +183,23 @@ function getPackageManager(options = {}) {
     };
   }
 
-  // 2. Check project-specific config
-  const projectConfigPath = path.join(projectDir, '.claude', 'package-manager.json');
-  const projectConfig = readFile(projectConfigPath);
-  if (projectConfig) {
-    try {
-      const config = JSON.parse(projectConfig);
-      if (isSupportedPackageManager(config.packageManager)) {
-        return {
-          name: config.packageManager,
-          config: PACKAGE_MANAGERS[config.packageManager],
-          source: 'project-config'
-        };
+  // 2. Check project-specific config (.agents/package-manager.json or legacy .claude/package-manager.json)
+  for (const configDirName of ['.agents', '.claude']) {
+    const projectConfigPath = path.join(projectDir, configDirName, 'package-manager.json');
+    const projectConfig = readFile(projectConfigPath);
+    if (projectConfig) {
+      try {
+        const config = JSON.parse(projectConfig);
+        if (isSupportedPackageManager(config.packageManager)) {
+          return {
+            name: config.packageManager,
+            config: PACKAGE_MANAGERS[config.packageManager],
+            source: 'project-config'
+          };
+        }
+      } catch {
+        // Invalid config
       }
-    } catch {
-      // Invalid config
     }
   }
 
@@ -274,7 +276,7 @@ function setProjectPackageManager(pmName, projectDir = process.cwd()) {
     throw new Error(`Unknown package manager: ${pmName}`);
   }
 
-  const configDir = path.join(projectDir, '.claude');
+  const configDir = path.join(projectDir, '.agents');
   const configPath = path.join(configDir, 'package-manager.json');
 
   const config = {
@@ -360,8 +362,9 @@ function getSelectionPrompt() {
   let message = '[PackageManager] No package manager preference detected.\n';
   message += 'Supported package managers: ' + Object.keys(PACKAGE_MANAGERS).join(', ') + '\n';
   message += '\nTo set your preferred package manager:\n';
-  message += '  - Global: Set CLAUDE_PACKAGE_MANAGER environment variable\n';
-  message += '  - Or add to ~/.claude/package-manager.json: {"packageManager": "pnpm"}\n';
+  message += '  - Global: Set ECC_PACKAGE_MANAGER (or CLAUDE_PACKAGE_MANAGER) environment variable\n';
+  message += '  - Or add to ~/.gemini/config/plugins/ecc/package-manager.json: {"packageManager": "pnpm"}\n';
+  message += '  - Or add to .agents/package-manager.json: {"packageManager": "pnpm"}\n';
   message += '  - Or add to package.json: {"packageManager": "pnpm@8"}\n';
   message += '  - Or add a lock file to your project (e.g., pnpm-lock.yaml)\n';
 

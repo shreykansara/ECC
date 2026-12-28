@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.ts"
-  - "**/*.tsx"
+trigger: glob
+globs: "**/*.ts,**/*.tsx"
 ---
 # React Native / Expo Patterns
 

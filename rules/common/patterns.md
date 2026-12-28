@@ -1,3 +1,6 @@
+---
+trigger: always_on
+---
 # Common Patterns
 
 ## Skeleton Projects

@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.go"
-  - "**/go.mod"
-  - "**/go.sum"
+trigger: glob
+globs: "**/*.go,**/go.mod,**/go.sum"
 ---
 # Go Patterns
 

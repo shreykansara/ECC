@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.cs"
-  - "**/*.csx"
-  - "**/*.csproj"
-  - "**/appsettings*.json"
+trigger: glob
+globs: "**/*.cs,**/*.csx,**/*.csproj,**/appsettings*.json"
 ---
 # C# Security
 

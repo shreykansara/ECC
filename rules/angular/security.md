@@ -1,9 +1,6 @@
 ---
-paths:
-  - "**/*.component.ts"
-  - "**/*.component.html"
-  - "**/*.service.ts"
-  - "**/*.interceptor.ts"
+trigger: glob
+globs: "**/*.component.ts,**/*.component.html,**/*.service.ts,**/*.interceptor.ts"
 ---
 # Angular Security
 

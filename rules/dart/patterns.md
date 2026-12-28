@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.dart"
-  - "**/pubspec.yaml"
+trigger: glob
+globs: "**/*.dart,**/pubspec.yaml"
 ---
 # Dart/Flutter Patterns
 

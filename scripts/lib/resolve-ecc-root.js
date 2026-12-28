@@ -84,7 +84,12 @@ function resolveEccRoot(options = {}) {
             && fs.existsSync(path.join(dir, DEFAULT_SKILL_PROBE));
   const envRoots = options.envRoot !== undefined
     ? [options.envRoot]
-    : [process.env.CLAUDE_PLUGIN_ROOT, process.env.ANTIGRAVITY_PLUGIN_ROOT, process.env.GEMINI_PLUGIN_ROOT];
+    : [
+      process.env.ANTIGRAVITY_PLUGIN_ROOT,
+      process.env.PLUGIN_ROOT,
+      process.env.GEMINI_PLUGIN_ROOT,
+      process.env.CLAUDE_PLUGIN_ROOT,
+    ];
   const envRoot = options.probe
     ? envRoots.map((dir) => normalizePluginRootForPlatform(dir && dir.trim()))
       .find((dir) => dir && isRoot(dir))
@@ -109,8 +114,8 @@ function resolveEccRoot(options = {}) {
       : rawDir;
   const claudeDir = expandedDir ? path.resolve(expandedDir) : path.join(homeDir, '.claude');
 
-  // Standard install — files are copied directly into ~/.claude/
-  if (isRoot(claudeDir)) {
+  // Explicit CLAUDE_CONFIG_DIR / options.configDir takes priority if it is a root
+  if (rawDir && isRoot(claudeDir)) {
     return claudeDir;
   }
 
@@ -118,6 +123,11 @@ function resolveEccRoot(options = {}) {
   const antigravityPluginDir = path.join(homeDir, '.gemini', 'config', 'plugins', 'ecc');
   if (isRoot(antigravityPluginDir)) {
     return antigravityPluginDir;
+  }
+
+  // Standard install — files are copied directly into ~/.claude/
+  if (isRoot(claudeDir)) {
+    return claudeDir;
   }
 
   // Exact legacy plugin install locations. These preserve backwards

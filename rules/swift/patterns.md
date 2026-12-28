@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.swift"
-  - "**/Package.swift"
+trigger: glob
+globs: "**/*.swift,**/Package.swift"
 ---
 # Swift Patterns
 

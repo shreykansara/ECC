@@ -74,6 +74,74 @@ const VALID_EVENTS = [
 ];
 const VALID_HOOK_TYPES = ['command', 'http', 'prompt', 'agent'];
 const EVENTS_WITHOUT_MATCHER = new Set(['UserPromptSubmit', 'Notification', 'Stop', 'SubagentStop']);
+const VALID_ANTIGRAVITY_EVENTS = [
+  'SessionStart',
+  'PreToolUse',
+  'PostToolUse',
+  'PreInvocation',
+  'PostInvocation',
+  'Stop',
+];
+const ANTIGRAVITY_MATCHER_EVENTS = new Set(['PreToolUse', 'PostToolUse']);
+
+function validateAntigravityNamedFormat(hooksMap) {
+  let hasErrors = false;
+  let totalMatchers = 0;
+
+  for (const [hookName, spec] of Object.entries(hooksMap)) {
+    if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+      console.error(`ERROR: Hook '${hookName}' must be an object`);
+      hasErrors = true;
+      continue;
+    }
+
+    if ('enabled' in spec && typeof spec.enabled !== 'boolean') {
+      console.error(`ERROR: ${hookName}.enabled must be a boolean`);
+      hasErrors = true;
+    }
+
+    for (const [eventType, entries] of Object.entries(spec)) {
+      if (eventType === 'enabled') continue;
+      if (!VALID_ANTIGRAVITY_EVENTS.includes(eventType)) {
+        console.error(`ERROR: ${hookName} has invalid Antigravity event type: ${eventType}`);
+        hasErrors = true;
+        continue;
+      }
+      if (!Array.isArray(entries)) {
+        console.error(`ERROR: ${hookName}.${eventType} must be an array`);
+        hasErrors = true;
+        continue;
+      }
+      if (ANTIGRAVITY_MATCHER_EVENTS.has(eventType)) {
+        entries.forEach((matcher, index) => {
+          if (!matcher || typeof matcher !== 'object') {
+            console.error(`ERROR: ${hookName}.${eventType}[${index}] is not an object`);
+            hasErrors = true;
+            return;
+          }
+          if (validateObjectMatcher(`${hookName}.${eventType}`, index, matcher, false)) {
+            hasErrors = true;
+          }
+          totalMatchers++;
+        });
+      } else {
+        entries.forEach((handler, index) => {
+          if (!handler || typeof handler !== 'object') {
+            console.error(`ERROR: ${hookName}.${eventType}[${index}] is not an object`);
+            hasErrors = true;
+            return;
+          }
+          if (validateHookEntry({ type: 'command', ...handler }, `${hookName}.${eventType}[${index}]`)) {
+            hasErrors = true;
+          }
+          totalMatchers++;
+        });
+      }
+    }
+  }
+
+  return { hasErrors, totalMatchers };
+}
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
@@ -535,8 +603,9 @@ function validateArrayFormat(hooks) {
 function validateHooks() {
   let data = readHooksFile();
 
+  const isAntigravityNamedFormat = isObjectFormat(data) && !('hooks' in data) && !('$schema' in data);
   const metadataPath = metadataPathFor(HOOKS_FILE);
-  const metadata = loadMetadata(data, metadataPath);
+  const metadata = isAntigravityNamedFormat ? null : loadMetadata(data, metadataPath);
   if (metadata) {
     // Validate the merged view so the id/description rules below still apply.
     data = applyHooksMetadata(data, metadata);
@@ -547,12 +616,14 @@ function validateHooks() {
     process.exit(1);
   }
 
-  // Support both object format { hooks: {...} } and array format
+  // Support Antigravity named-hook format, wrapped { hooks: {...} }, and array format
   const hooks = data.hooks || data;
   const requiresStableIds = isObjectFormat(data) && isObjectFormat(data.hooks);
 
   let result;
-  if (typeof hooks === 'object' && !Array.isArray(hooks)) {
+  if (isAntigravityNamedFormat) {
+    result = validateAntigravityNamedFormat(data);
+  } else if (typeof hooks === 'object' && !Array.isArray(hooks)) {
     result = validateObjectFormat(hooks, requiresStableIds);
   } else if (Array.isArray(hooks)) {
     result = validateArrayFormat(hooks);

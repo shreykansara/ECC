@@ -6,7 +6,7 @@ description: Create a multi-model (Codex + Antigravity) implementation plan with
 
 Multi-model collaborative planning - Context retrieval + Dual-model analysis → Generate step-by-step implementation plan.
 
-> **Prerequisite:** Requires the external `ccg-workflow` runtime, which is **not** part of the base ECC install. Initialize it with `npx ccg-workflow` to provision `~/.claude/bin/codeagent-wrapper` and the `~/.claude/.ccg/prompts/*` role files this command depends on. Without that runtime, this command will not run correctly.
+> **Prerequisite:** Requires the external `ccg-workflow` runtime, which is **not** part of the base ECC install. Initialize it with `npx ccg-workflow` to provision `~/.gemini/config/plugins/ecc/bin/codeagent-wrapper` and the `~/.gemini/config/plugins/ecc/.ccg/prompts/*` role files this command depends on. Without that runtime, this command will not run correctly.
 
 $ARGUMENTS
 
@@ -28,7 +28,7 @@ $ARGUMENTS
 
 ```
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper --backend <codex|antigravity> - \"$PWD\" <<'EOF'
+  command: "~/.gemini/config/plugins/ecc/bin/codeagent-wrapper --backend <codex|antigravity> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement>
@@ -49,8 +49,8 @@ EOF",
 
 | Phase | Codex | Antigravity |
 |-------|-------|--------|
-| Analysis | `~/.claude/.ccg/prompts/codex/analyzer.md` | `~/.claude/.ccg/prompts/antigravity/analyzer.md` |
-| Planning | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/antigravity/architect.md` |
+| Analysis | `~/.gemini/config/plugins/ecc/.ccg/prompts/codex/analyzer.md` | `~/.gemini/config/plugins/ecc/.ccg/prompts/antigravity/analyzer.md` |
+| Planning | `~/.gemini/config/plugins/ecc/.ccg/prompts/codex/architect.md` | `~/.gemini/config/plugins/ecc/.ccg/prompts/antigravity/architect.md` |
 
 **Session Reuse**: Each call returns `SESSION_ID: xxx` (typically output by wrapper), **MUST save** for subsequent `/ccg:execute` use.
 
@@ -105,7 +105,7 @@ mcp__ace-tool__search_context({
 - Build semantic query using natural language (Where/What/How)
 - **NEVER answer based on assumptions**
 
-**If ace-tool MCP is NOT available**, use Claude Code built-in tools as fallback:
+**If ace-tool MCP is NOT available**, use Antigravity built-in tools as fallback:
 1. **Glob**: Find relevant files by pattern (e.g., `Glob("**/*.ts")`, `Glob("src/**/*.py")`)
 2. **Grep**: Search for key symbols, function names, class definitions (e.g., `Grep("className|functionName")`)
 3. **Read**: Read the discovered files to gather complete context
@@ -133,12 +133,12 @@ mcp__ace-tool__search_context({
 Distribute **original requirement** (without preset opinions) to both models:
 
 1. **Codex Backend Analysis**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/analyzer.md`
+   - ROLE_FILE: `~/.gemini/config/plugins/ecc/.ccg/prompts/codex/analyzer.md`
    - Focus: Technical feasibility, architecture impact, performance considerations, potential risks
    - OUTPUT: Multi-perspective solutions + pros/cons analysis
 
 2. **Antigravity Frontend Analysis**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/antigravity/analyzer.md`
+   - ROLE_FILE: `~/.gemini/config/plugins/ecc/.ccg/prompts/antigravity/analyzer.md`
    - Focus: UI/UX impact, user experience, visual design
    - OUTPUT: Multi-perspective solutions + pros/cons analysis
 
@@ -158,11 +158,11 @@ Integrate perspectives and iterate for optimization:
 To reduce risk of omissions in Claude's synthesized plan, can parallel have both models output "plan drafts" (still **NOT allowed** to modify files):
 
 1. **Codex Plan Draft** (Backend authority):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/architect.md`
+   - ROLE_FILE: `~/.gemini/config/plugins/ecc/.ccg/prompts/codex/architect.md`
    - OUTPUT: Step-by-step plan + pseudo-code (focus: data flow/edge cases/error handling/test strategy)
 
 2. **Antigravity Plan Draft** (Frontend authority):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/antigravity/architect.md`
+   - ROLE_FILE: `~/.gemini/config/plugins/ecc/.ccg/prompts/antigravity/architect.md`
    - OUTPUT: Step-by-step plan + pseudo-code (focus: information architecture/interaction/accessibility/visual consistency)
 
 Wait for both models' complete results with `TaskOutput`, record key differences in their suggestions.

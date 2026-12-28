@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.php"
-  - "**/composer.lock"
-  - "**/composer.json"
+trigger: glob
+globs: "**/*.php,**/composer.lock,**/composer.json"
 ---
 # PHP Security
 

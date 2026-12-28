@@ -1,49 +1,39 @@
 # Hooks
 
-Hooks are event-driven automations that fire before or after Claude Code tool executions. They enforce code quality, catch mistakes early, and automate repetitive checks.
+Hooks are event-driven automations that fire at Antigravity agent lifecycle boundaries (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop`). They enforce safety guards, catch mistakes early, and automate post-edit verification.
 
 ## How Hooks Work
 
 ```
-User request → Claude picks a tool → PreToolUse hook runs → Tool executes → PostToolUse hook runs
+User prompt → PreInvocation → Model picks tool → PreToolUse hook → Tool executes → PostToolUse hook → Stop
 ```
 
-- **PreToolUse** hooks run before the tool executes. They can **block** (exit code 2) or **warn** (stderr without blocking).
-- **PostToolUse** hooks run after the tool completes. They can analyze output and return feedback before Claude continues.
-- **UserPromptSubmit** hooks run before Claude processes a user prompt.
-- **Stop** hooks run after each Claude response.
-- **SessionStart/SessionEnd** hooks run at session lifecycle boundaries.
-- **PreCompact** hooks run before context compaction, useful for saving state.
-- **UserPromptSubmit** hooks run when the user submits a prompt, before Claude sees it. Their JSON output can inject `additionalContext` for the turn (used by `user-prompt:context-gate` to run an end-of-session checkpoint protocol at high context usage). **Enforcement is opt-in**: by default the gate runs in `advisory` mode — completely inert, doing no per-prompt work and suppressing nothing. Setting `ECC_CONTEXT_GATE_MODE=enforce` turns on the protocol: at or above the gate threshold it orders a clean stopping point and a session-scoped checkpoint (written under the handoff dir, never the project root), and the advisory hooks defer — `suggest-compact` and `ecc-context-monitor` suppress their `/compact` suggestions and context warnings (via `scripts/lib/context-gate-state.js`) so the gate owns end-of-session messaging without contradiction. When the gate cannot evaluate usage (missing/unreadable transcript), or is left in advisory mode, those hooks keep their own warnings.
+- **PreToolUse** hooks run before the tool executes and return camelCase protojson (`{"decision":"allow"|"deny"|"ask"|"force_ask","reason":"..."}`).
+- **PostToolUse** hooks run after the tool completes (`{}` or `{"overwriteResult":"..."}`).
+- **Stop** hooks run when the execution loop terminates (`{"decision":"continue"|"allow","reason":"..."}`).
+- **SessionStart** / **PreInvocation** / **PostInvocation** hooks can inject steps or terminate turns.
 
 ## Hooks in This Plugin
 
 Memory persistence lifecycle definitions live in `hooks/memory-persistence/`.
-The executable hook graph remains `hooks/hooks.json`; the memory persistence directory is the stable contract for SessionStart, PreCompact, observation, activity tracking, and SessionEnd behavior.
+The canonical Antigravity hook config is `hooks/hooks.json`, which dispatches through `scripts/hooks/antigravity-hook-bridge.js` using Antigravity's protojson contract.
 
-Stable hook IDs and descriptions live in `hooks/hooks.metadata.json`, aligned by event and index with `hooks/hooks.json`. Claude Code validates a plugin's `hooks.json` against its own schema and reports any other key (`$schema`, `id`, `description`) as unknown at load time, so `hooks.json` carries only what the harness accepts. ECC's installer, validator, and dashboard merge the sidecar back in through `scripts/lib/hooks-config.js`; `node scripts/ci/validate-hooks.js` fails if the two files drift apart, and `node scripts/ci/check-hooks-schema-keys.js` fails if `hooks.json` or `hooks/codex-hooks.json` carry any key outside their loader's documented set.
+## Installing Hooks
 
-Each sidecar entry also carries a `fingerprint` of the matcher entry it describes (matcher plus hook commands), so reordering `hooks.json` without reordering the sidecar, or editing a command without updating the sidecar, is caught rather than silently swapping IDs. When reordering hooks, move the matching sidecar entries first. Then run `node scripts/ci/validate-hooks.js --update-fingerprints` to refresh changed commands and commit both files. The updater rejects known fingerprints at different positions and writes only after validation succeeds.
-
-## Installing These Hooks Manually
-
-For Claude Code manual installs, do not paste the raw repo `hooks.json` into `~/.claude/settings.json` or copy it directly into `~/.claude/hooks/hooks.json`. The checked-in file is plugin/repo-oriented and is meant to be installed through the ECC installer or loaded as a plugin.
-
-Use the installer instead so hook commands are rewritten against your actual Claude root:
+Use the ECC installer so hook commands are resolved against your installed Antigravity root:
 
 ```bash
-bash ./install.sh --target claude --modules hooks-runtime --enable-hooks
+# Global Antigravity plugin (~/.gemini/config/plugins/ecc/)
+bash ./install.sh --target antigravity-home --profile core --enable-hooks
+
+# Project-local Antigravity (.agents/)
+bash ./install.sh --target antigravity --profile core --enable-hooks
 ```
 
 ```powershell
-pwsh -File .\install.ps1 --target claude --modules hooks-runtime --enable-hooks
+pwsh -File .\install.ps1 --target antigravity-home --profile core --enable-hooks
+pwsh -File .\install.ps1 --target antigravity --profile core --enable-hooks
 ```
-
-That installs the hook scripts under `~/.claude/` and registers the resolved
-hook entries in `~/.claude/settings.json`. Existing user settings and hook
-entries are preserved, while ECC-owned entries are tracked by stable ID for
-idempotent updates and safe uninstall. On Windows, the Claude config root is
-`%USERPROFILE%\.claude`.
 
 ### PreToolUse Hooks
 

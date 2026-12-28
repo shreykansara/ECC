@@ -223,6 +223,59 @@
       "items": {
         "$ref": "#/$defs/matcherEntry"
       }
+    },
+    {
+      "type": "object",
+      "not": {
+        "required": [
+          "hooks"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "SessionStart": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/commandHookItem"
+            }
+          },
+          "PreInvocation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/commandHookItem"
+            }
+          },
+          "PostInvocation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/commandHookItem"
+            }
+          },
+          "Stop": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/commandHookItem"
+            }
+          },
+          "PreToolUse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/matcherEntry"
+            }
+          },
+          "PostToolUse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/matcherEntry"
+            }
+          }
+        }
+      }
     }
   ]
 }

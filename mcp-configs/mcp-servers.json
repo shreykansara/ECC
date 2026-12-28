@@ -44,9 +44,9 @@
     "ecc-memory-vault": {
       "command": "ecc-memory-mcp",
       "env": {
-        "ECC_MEMORY_HARNESS": "YOUR_LOWERCASE_HARNESS_SLUG_HERE"
+        "ECC_MEMORY_HARNESS": "antigravity"
       },
-      "description": "Opt-in local ECC Memory Vault shared by Claude, Codex, Hermes, Cursor, OpenCode, and other MCP clients. Replace ECC_MEMORY_HARNESS with this server's lowercase identity; callers cannot override it. Normal search recall is active project+team memory. To permit explicitly requested user scope, the operator may also set ECC_MEMORY_ALLOW_USER_SCOPE=1. Writes are create-only and always unreviewed. Install ECC globally or make its bin available on PATH. Not enabled by default."
+      "description": "Opt-in local ECC Memory Vault shared across Antigravity and other MCP clients. Replace ECC_MEMORY_HARNESS with your harness slug if running outside Antigravity; callers cannot override it. Normal search recall is active project+team memory. To permit explicitly requested user scope, the operator may also set ECC_MEMORY_ALLOW_USER_SCOPE=1. Writes are create-only and always unreviewed. Install ECC globally via install.ps1/install.sh --target antigravity-home or make its bin available on PATH."
     },
     "memory": {
       "command": "npx",
@@ -159,7 +159,7 @@
       "headers": {
         "Authorization": "Bearer YOUR_MEMXUS_API_KEY_HERE"
       },
-      "description": "Universal persistent memory across Claude Code, Cursor, Gemini CLI and any AI tool — save context once, auto-recalled in every session. Note: review stored memories before use in production agents to avoid prompt-injection via memory-poisoning. Free at memxus.com"
+      "description": "Universal persistent memory across Antigravity, Cursor, Gemini CLI and any AI tool — save context once, auto-recalled in every session. Note: review stored memories before use in production agents to avoid prompt-injection via memory-poisoning. Free at memxus.com"
     },
     "filesystem": {
       "command": "npx",
@@ -236,9 +236,9 @@
     }
   },
   "_comments": {
-    "usage": "Copy the servers you need to your ~/.claude.json mcpServers section",
+    "usage": "Copy the servers you need into ~/.gemini/config/mcp_config.json (or your plugin mcp_config.json)",
     "env_vars": "Replace YOUR_*_HERE placeholders with actual values",
-    "disabling": "Use ECC_DISABLED_MCPS=github,context7,... to disable bundled ECC MCPs during install/sync, or use disabledMcpServers in project config for per-project overrides",
+    "disabling": "Use ECC_DISABLED_MCPS=ecc-memory,github,context7,... to disable bundled ECC MCPs during install/sync",
     "context_warning": "Keep under 10 MCPs enabled to preserve context window"
   }
 }

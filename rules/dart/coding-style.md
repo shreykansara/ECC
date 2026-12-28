@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.dart"
-  - "**/pubspec.yaml"
-  - "**/analysis_options.yaml"
+trigger: glob
+globs: "**/*.dart,**/pubspec.yaml,**/analysis_options.yaml"
 ---
 # Dart/Flutter Coding Style
 

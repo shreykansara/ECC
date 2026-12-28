@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.tsx"
-  - "**/*.jsx"
-  - "**/components/**/*.ts"
-  - "**/app/**/*.ts"
-  - "**/pages/**/*.ts"
+trigger: glob
+globs: "**/*.tsx,**/*.jsx,**/components/**/*.ts,**/app/**/*.ts,**/pages/**/*.ts"
 ---
 # React Security
 

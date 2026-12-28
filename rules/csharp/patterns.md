@@ -1,7 +1,6 @@
 ---
-paths:
-  - "**/*.cs"
-  - "**/*.csx"
+trigger: glob
+globs: "**/*.cs,**/*.csx"
 ---
 # C# Patterns
 

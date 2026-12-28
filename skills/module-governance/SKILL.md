@@ -44,7 +44,7 @@ and cross-module collaboration. A local `AGENTS.md` owns only additional module
 constraints: responsibilities, state ownership, public-interface pointers, and
 verification entry points. Local rules cannot waive project-wide constraints.
 
-Reuse an established `CLAUDE.md` or other active harness surface instead of
+Reuse an established `GEMINI.md` / `AGENTS.md` or other active harness surface instead of
 forcing a rename or maintaining two copies. If parent instructions already
 cover the module and no local rule is missing, link that source and do not create
 a redundant local file. Follow an existing explicit local-entrypoint requirement.

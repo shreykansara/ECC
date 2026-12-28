@@ -1,28 +1,34 @@
+---
+trigger: always_on
+---
 # Hooks System
 
 ## Hook Types
 
-- **PreToolUse**: Before tool execution (validation, parameter modification)
-- **PostToolUse**: After tool execution (auto-format, checks)
-- **Stop**: When session ends (final verification)
+Antigravity supports lifecycle hooks configured in `hooks.json` (workspace `.agents/hooks.json` or global plugin `~/.gemini/config/plugins/ecc/hooks.json`):
 
-## Auto-Accept Permissions
+- **SessionStart**: Once when a new conversation session starts
+- **PreToolUse**: Before tool execution (validation, parameter rewrite, `allow`/`deny`/`ask`)
+- **PostToolUse**: After tool execution (tracking, result filtering)
+- **PreInvocation** / **PostInvocation**: Before/after model calls
+- **Stop**: When execution loop terminates (final verification, `continue`/`allow`)
+
+## Permission & Safety Policies
 
 Use with caution:
-- Enable for trusted, well-defined plans
-- Disable for exploratory work
-- Never use dangerously-skip-permissions flag
-- Configure `permissions.allow` rules in `~/.claude/settings.json` (or a project's `.claude/settings.json`) instead
+- Keep `PreToolUse` safety guards (`pre:bash:dispatcher`, `pre:config-protection`, `pre:edit-write:gateguard-fact-force`) enabled for normal work
+- Configure hook profile in `ecc/setup.json` or `ECC_HOOK_PROFILE` (`minimal`, `standard`, `strict`)
+- Manage plugin and permission settings in Antigravity Customizations instead of bypassing guards
 
-## TodoWrite Best Practices
+## Progress & Step Tracking Best Practices
 
-Use TodoWrite tool to:
+Use Antigravity's `update_steps` and `update_focus` tools to:
 - Track progress on multi-step tasks
 - Verify understanding of instructions
 - Enable real-time steering
 - Show granular implementation steps
 
-Todo list reveals:
+Step checklists reveal:
 - Out of order steps
 - Missing items
 - Extra unnecessary items

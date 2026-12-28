@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/nuxt.config.*"
-  - "**/app.config.*"
-  - "**/server/**/*.ts"
+trigger: glob
+globs: "**/nuxt.config.*,**/app.config.*,**/server/**/*.ts"
 ---
 
 # Nuxt Security

@@ -11,7 +11,7 @@ ECC evaluates project-local Hookify rules with its built-in Node runtime. No
 separate Hookify plugin or Python installation is required when ECC hooks are
 enabled.
 
-Hookify rules are markdown files with YAML frontmatter that define patterns to watch for and messages to show when those patterns match. Rules are stored in `.claude/hookify.{rule-name}.local.md` files.
+Hookify rules are markdown files with YAML frontmatter that define patterns to watch for and messages to show when those patterns match. Rules are stored in `.agents/hookify.{rule-name}.local.md` files.
 
 ## Rule File Format
 
@@ -119,13 +119,13 @@ gitignored rules created locally remain active without that override.
 
 - `warn` injects the message as event-specific additional context and does not block.
 - `block` denies matching Bash, PowerShell, Write, Edit, or MultiEdit calls before execution.
-- On prompt, post-tool, and stop events, `block` uses Claude Code's structured block decision.
+- On prompt, post-tool, and stop events, `block` uses Antigravity's structured block decision.
 - Stop rules skip recursive `stop_hook_active` events to prevent infinite continuation loops.
 
 ## File Organization
 
 - **Location**: `.claude/` directory in project root
-- **Naming**: `.claude/hookify.{descriptive-name}.local.md`
+- **Naming**: `.agents/hookify.{descriptive-name}.local.md`
 - **Gitignore**: Add `.claude/*.local.md` to `.gitignore`
 
 ## Commands

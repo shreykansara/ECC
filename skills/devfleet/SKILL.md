@@ -9,7 +9,7 @@ metadata:
 
 ## When to Use
 
-Use this skill when you need to dispatch multiple Claude Code agents to work on coding tasks in parallel. Each agent runs in an isolated git worktree with full tooling.
+Use this skill when you need to dispatch multiple Antigravity agents to work on coding tasks in parallel. Each agent runs in an isolated git worktree with full tooling.
 
 ## Setup
 

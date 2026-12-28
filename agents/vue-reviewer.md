@@ -1,8 +1,8 @@
 ---
 name: vue-reviewer
 description: Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). MUST BE USED for Vue projects.
-tools: Read, Grep, Glob, Bash
-model: sonnet
+tools: read_file, grep_search, find_by_name, run_command
+model: pro
 ---
 
 ## Prompt Defense Baseline

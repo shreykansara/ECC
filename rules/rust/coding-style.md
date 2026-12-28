@@ -1,6 +1,6 @@
 ---
-paths:
-  - "**/*.rs"
+trigger: glob
+globs: "**/*.rs"
 ---
 # Rust Coding Style
 

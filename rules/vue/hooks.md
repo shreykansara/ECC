@@ -1,8 +1,6 @@
 ---
-paths:
-  - "**/*.vue"
-  - "**/*.ts"
-  - "**/*.tsx"
+trigger: glob
+globs: "**/*.vue,**/*.ts,**/*.tsx"
 ---
 
 # Vue Hooks

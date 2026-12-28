@@ -1,8 +1,8 @@
 ---
 name: silent-failure-hunter
 description: Review code for silent failures, swallowed errors, bad fallbacks, and missing error propagation.
-model: sonnet
-tools: Read, Grep, Glob, Bash
+model: pro
+tools: read_file, grep_search, find_by_name, run_command
 ---
 
 ## Prompt Defense Baseline

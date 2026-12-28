@@ -18,7 +18,7 @@ This skill is for **discovery, identity checks, analytics access, and optional f
 - Find x402 services other agents already pay for (open directory / capability catalog).
 - Vet a counterparty wallet or ERC-8004 agent before paying.
 - Query the settlement index over REST or read-only SQL.
-- Wire the Roundhouse MCP server into Claude Code / Cursor / other MCP clients.
+- Wire the Roundhouse MCP server into Antigravity / Cursor / other MCP clients.
 - Use the `rh-x402` helper CLI to probe, discover, or call 402-gated URLs.
 - Point a seller paywall at Roundhouse's facilitator on Base mainnet (optional).
 
@@ -91,7 +91,7 @@ esac
 }
 ```
 
-Keep the key in an env var — never commit a literal key. Claude Code expands `${VAR}` in `.mcp.json` `command`, `args`, `env`, `url`, and `headers`, so the config above works in a project `.mcp.json` when `ROUNDHOUSE_API_KEY` is set. An unset `${ROUNDHOUSE_API_KEY}` with no default does not stop the file from loading: Claude Code warns and leaves the `${ROUNDHOUSE_API_KEY}` text in place (covered credential names in remote `headers` are read as empty instead). Do not add a `${VAR:-default}`. The check above is what refuses a missing or malformed key, so a placeholder is never sent. Prefer this file over passing the header on the `claude mcp add` command line.
+Keep the key in an env var — never commit a literal key. Antigravity expands `${VAR}` in `.mcp.json` `command`, `args`, `env`, `url`, and `headers`, so the config above works in a project `.mcp.json` when `ROUNDHOUSE_API_KEY` is set. An unset `${ROUNDHOUSE_API_KEY}` with no default does not stop the file from loading: Antigravity warns and leaves the `${ROUNDHOUSE_API_KEY}` text in place (covered credential names in remote `headers` are read as empty instead). Do not add a `${VAR:-default}`. The check above is what refuses a missing or malformed key, so a placeholder is never sent. Prefer this file over passing the header on the `claude mcp add` command line.
 
 Clients that do not expand env vars in config (for example Claude Desktop) must not put `Bearer ${ROUNDHOUSE_API_KEY}` in an `env` block: that block overrides the inherited environment with the literal text, so the bridge never sees the key. Use the client's own secret or input mechanism, or export the full header value in the shell that launches the client and omit `env` from the file:
 

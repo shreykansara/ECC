@@ -148,7 +148,7 @@
       "kind": "platform",
       "description": "Baseline platform configs, package-manager setup, and MCP catalog.",
       "paths": [
-        ".claude-plugin",
+        ".antigravity-plugin",
         ".codex",
         ".cursor",
         ".gemini",
@@ -799,7 +799,7 @@
     {
       "id": "ito-compute",
       "kind": "skills",
-      "description": "Authenticated It\u00f4 GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
+      "description": "Authenticated Itô GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
       "paths": [
         "skills/ito-compute",
         "skills/ito-inference",
@@ -923,7 +923,9 @@
         "codebuddy",
         "joycode",
         "qwen",
-        "zed"
+        "zed",
+        "antigravity",
+        "antigravity-home"
       ],
       "dependencies": [
         "platform-configs"
@@ -948,7 +950,9 @@
         "claude",
         "claude-project",
         "codex",
-        "opencode"
+        "opencode",
+        "antigravity",
+        "antigravity-home"
       ],
       "dependencies": [
         "commands-core",
@@ -1008,7 +1012,9 @@
       ],
       "targets": [
         "claude",
-        "claude-project"
+        "claude-project",
+        "antigravity",
+        "antigravity-home"
       ],
       "dependencies": [],
       "defaultInstall": false,
@@ -1483,7 +1489,8 @@
         "codebuddy",
         "joycode",
         "qwen",
-        "zed"
+        "zed",
+        "antigravity-home"
       ],
       "dependencies": [
         "documentation-context",
@@ -1551,7 +1558,8 @@
         "openclaw",
         "kimi",
         "kimi-home",
-        "adal"
+        "adal",
+        "antigravity-home"
       ],
       "dependencies": [],
       "defaultInstall": false,

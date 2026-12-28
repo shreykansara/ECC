@@ -1,12 +1,12 @@
-# ECC for Gemini CLI
+# ECC for Antigravity & Gemini
 
-This file provides Gemini CLI with the baseline ECC workflow, review standards, and security checks for repositories that install the Gemini target.
+This file provides Antigravity and Gemini with the baseline ECC workflow, review standards, and security checks.
 
 ## Overview
 
-ECC is a cross-harness coding system with 72 specialized agents, 329 skills, and 99 commands.
+ECC is an Antigravity-native coding system with 72 specialized agents, 329 skills, and 99 commands.
 
-Gemini support is currently focused on a strong project-local instruction layer via `.gemini/GEMINI.md`, plus the shared MCP catalog and package-manager setup assets shipped by the installer.
+Antigravity support includes workspace customizations under `.agents/` (`skills.json`, `rules/`, `workflows/`, `agents/`, `plugins/ecc/`), a global plugin target (`~/.gemini/config/plugins/ecc/`), lifecycle hooks (`PreToolUse`, `PostToolUse`, `Stop`), and the `ecc-memory` MCP server.
 
 ## Core Workflow
 

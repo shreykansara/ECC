@@ -1,13 +1,13 @@
 ---
 name: autonomous-agent-harness
-description: Transform Claude Code into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing. Replaces standalone agent frameworks (Hermes, AutoGPT) by leveraging Claude Code's native crons, dispatch, MCP tools, and memory. Use when the user wants continuous autonomous operation, scheduled tasks, or a self-directing agent loop.
+description: Transform Antigravity into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing. Replaces standalone agent frameworks (Hermes, AutoGPT) by leveraging Antigravity's native crons, dispatch, MCP tools, and memory. Use when the user wants continuous autonomous operation, scheduled tasks, or a self-directing agent loop.
 metadata:
   origin: ECC
 ---
 
 # Autonomous Agent Harness
 
-Combine Claude Code's session tools with separately configured scheduling, memory, and computer-use integrations. This is a setup pattern, not a bundled always-on runtime.
+Combine Antigravity's session tools with separately configured scheduling, memory, and computer-use integrations. This is a setup pattern, not a bundled always-on runtime.
 
 ## Consent and Safety Boundaries
 
@@ -28,7 +28,7 @@ Prefer dry-run plans and local queue files before enabling recurring or event-dr
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                    Claude Code Runtime                        │
+│                    Antigravity Runtime                        │
 │                                                              │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────────┐ │
 │  │  Crons   │  │ Dispatch │  │ Memory   │  │ Computer    │ │
@@ -56,9 +56,9 @@ Prefer dry-run plans and local queue files before enabling recurring or event-dr
 
 ### 1. Persistent Memory
 
-Use Claude Code's built-in memory system enhanced with MCP memory server for structured data.
+Use Antigravity's built-in memory system enhanced with MCP memory server for structured data.
 
-**Built-in memory** (`~/.claude/projects/*/memory/`):
+**Built-in memory** (`~/.gemini/config/plugins/ecc/projects/*/memory/`):
 - User preferences, feedback, project context
 - Stored as markdown files with frontmatter
 - Automatically loaded at session start
@@ -75,7 +75,7 @@ Use Claude Code's built-in memory system enhanced with MCP memory server for str
 Use TodoWrite for in-session task tracking
 
 # Medium-term: project memory files
-Write to ~/.claude/projects/*/memory/ for cross-session recall
+Write to ~/.gemini/config/plugins/ecc/projects/*/memory/ for cross-session recall
 
 # Long-term: MCP knowledge graph
 Use mcp__memory__create_entities for permanent structured data
@@ -85,12 +85,12 @@ Use mcp__memory__add_observations for new facts about known entities
 
 ### 2. Scheduled Operations (Crons)
 
-Use Claude Code's native [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks) for recurring prompts within an interactive session. These tasks are session-scoped; an external scheduler is required for work that must run independently of an open session. No scheduling MCP server is required for `/loop`.
+Use Antigravity's native [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks) for recurring prompts within an interactive session. These tasks are session-scoped; an external scheduler is required for work that must run independently of an open session. No scheduling MCP server is required for `/loop`.
 
 **Setting up a cron:**
 
 ```
-# In an interactive Claude Code session
+# In an interactive Antigravity session
 /loop 30m Review open PRs in this repository and summarize CI failures.
 ```
 
@@ -114,7 +114,7 @@ Use an OS scheduler or CI schedule to invoke that command repeatedly when no int
 
 ### 3. Dispatch / Remote Agents
 
-Have an authenticated CI job or webhook receiver invoke Claude Code in a workspace it owns. The supported entrypoint is [programmatic CLI mode](https://code.claude.com/docs/en/headless), not a public Anthropic dispatch endpoint.
+Have an authenticated CI job or webhook receiver invoke Antigravity in a workspace it owns. The supported entrypoint is [programmatic CLI mode](https://code.claude.com/docs/en/headless), not a public Anthropic dispatch endpoint.
 
 **Dispatch patterns:**
 
@@ -152,7 +152,7 @@ Manage a persistent queue of tasks that survive session boundaries.
 
 ```
 # Task persistence via memory
-Write task queue to ~/.claude/projects/*/memory/task-queue.md
+Write task queue to ~/.gemini/config/plugins/ecc/projects/*/memory/task-queue.md
 
 # Task format
 ---
@@ -188,7 +188,7 @@ description: Persistent task queue for autonomous operation
 
 Memory MCP is optional. The [MCP reference memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) is published as `@modelcontextprotocol/server-memory`; version `2026.8.31` was verified on the public npm registry on 2026-09-07. It is a reference implementation, not an ECC-bundled service.
 
-After reviewing that package and approving its use, merge this entry into the user-scoped MCP configuration in `~/.claude.json`, preserving existing settings. Replace `MEMORY_FILE_PATH` with an absolute path in a private directory you own. See [Claude Code MCP configuration](https://code.claude.com/docs/en/mcp) for CLI registration and Windows `cmd /c npx` configuration.
+After reviewing that package and approving its use, merge this entry into the user-scoped MCP configuration in `~/.gemini/config/mcp_config.json`, preserving existing settings. Replace `MEMORY_FILE_PATH` with an absolute path in a private directory you own. See [Antigravity MCP configuration](https://code.claude.com/docs/en/mcp) for CLI registration and Windows `cmd /c npx` configuration.
 
 ```json
 {

@@ -1,11 +1,6 @@
 ---
-paths:
-  - "**/*.rb"
-  - "**/*.rake"
-  - "**/Gemfile"
-  - "**/test/**/*.rb"
-  - "**/spec/**/*.rb"
-  - "**/config/routes.rb"
+trigger: glob
+globs: "**/*.rb,**/*.rake,**/Gemfile,**/test/**/*.rb,**/spec/**/*.rb,**/config/routes.rb"
 ---
 # Ruby Testing
 

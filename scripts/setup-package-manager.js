@@ -25,15 +25,15 @@ const {
 
 function showHelp() {
   console.log(`
-Package Manager Setup for Claude Code
+Package Manager Setup for Antigravity / ECC
 
 Usage:
   node scripts/setup-package-manager.js [options] [package-manager]
 
 Options:
   --detect        Detect and show current package manager
-  --global <pm>   Set global preference (saves to ~/.claude/package-manager.json)
-  --project <pm>  Set project preference (saves to .claude/package-manager.json)
+  --global <pm>   Set global preference (saves to package-manager.json)
+  --project <pm>  Set project preference (saves to .agents/package-manager.json)
   --list          List available package managers
   --help          Show this help message
 
@@ -74,7 +74,7 @@ function detectAndShow() {
   console.log('Detection results:');
   console.log(`  From package.json: ${fromPkg || 'not specified'}`);
   console.log(`  From lock file: ${fromLock || 'not found'}`);
-  console.log(`  Environment var: ${process.env.CLAUDE_PACKAGE_MANAGER || 'not set'}`);
+  console.log(`  Environment var: ${process.env.ECC_PACKAGE_MANAGER || process.env.CLAUDE_PACKAGE_MANAGER || 'not set'}`);
   console.log('');
 
   console.log('Available package managers:');

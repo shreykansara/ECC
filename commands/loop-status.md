@@ -15,7 +15,7 @@ npx --package ecc-universal ecc loop-status --json
 ```
 
 The CLI scans local Claude transcript JSONL files under
-`$CLAUDE_CONFIG_DIR/projects/**` when set (otherwise `~/.claude/projects/**`)
+`$ANTIGRAVITY_CONFIG_DIR/projects/**` when set (otherwise `~/.gemini/config/plugins/ecc/projects/**`)
 and reports stale `ScheduleWakeup` calls or `Bash`
 tool calls that have no matching `tool_result`.
 
@@ -37,7 +37,7 @@ tool calls that have no matching `tool_result`.
   Claude transcripts.
 - `ecc loop-status --home <dir>` scans a different home directory when
   inspecting another local home or mounted workspace. This explicit override
-  takes precedence over `CLAUDE_CONFIG_DIR`.
+  takes precedence over `ANTIGRAVITY_CONFIG_DIR`.
 - `ecc loop-status --transcript <session.jsonl>` inspects one transcript
   directly.
 - `ecc loop-status --bash-timeout-seconds 1800` adjusts the stale Bash
@@ -51,7 +51,7 @@ tool calls that have no matching `tool_result`.
   number of times, then exits with the highest status seen.
 - `ecc loop-status --watch --watch-count 3` emits a bounded watch stream for
   scripts and handoffs.
-- `ecc loop-status --watch --write-dir ~/.claude/loops` maintains
+- `ecc loop-status --watch --write-dir ~/.gemini/config/plugins/ecc/loops` maintains
   `index.json` and per-session JSON snapshots for sibling terminals or
   watchdog scripts.
 
@@ -73,7 +73,7 @@ CLI writes:
 - `<session-id>.json` with the full status payload for that session.
 
 These files are snapshots of local transcript analysis. They do not control or
-timeout Claude Code runtime tool calls.
+timeout Antigravity runtime tool calls.
 
 ## Arguments
 

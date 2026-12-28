@@ -37,66 +37,39 @@ rules/
 ### Option 1: Install Script (Recommended)
 
 ```bash
-# Install common + one or more language-specific rule sets
-./install.sh typescript
-./install.sh angular
-./install.sh vue
-./install.sh nuxt
-./install.sh python
-./install.sh golang
-./install.sh web
-./install.sh react-native
-./install.sh swift
-./install.sh php
-./install.sh ruby
-./install.sh arkts
+# Install globally as an Antigravity plugin (~/.gemini/config/plugins/ecc/rules/)
+./install.sh --target antigravity-home --profile core --enable-hooks
 
-# Install multiple languages at once
-./install.sh typescript python
+# Or install into a specific project (.agents/rules/)
+./install.sh --target antigravity --profile minimal
+./install.sh --target antigravity typescript python
+```
+
+PowerShell:
+
+```powershell
+# Global Antigravity plugin install
+.\install.ps1 --target antigravity-home --profile core --enable-hooks
+
+# Project-local Antigravity install
+.\install.ps1 --target antigravity --profile minimal
 ```
 
 ### Option 2: Manual Installation
 
-> **Important:** Copy entire directories — do NOT flatten with `/*`.
-> Common and language-specific directories contain files with the same names.
-> Flattening them into one directory causes language-specific files to overwrite
-> common rules, and breaks the relative `../common/` references used by
-> language-specific files.
->
-> Use the ECC-owned namespace below for user-level Claude installs. Flat
-> package-level destinations can collide with non-ECC rule packs and do not
-> match the main README guidance.
+> **Important:** Antigravity loads workspace rules from `.agents/rules/*.md` and
+> plugin rules from `~/.gemini/config/plugins/ecc/rules/*.md`. Every rule file
+> carries Antigravity activation frontmatter (`trigger: always_on` for
+> `rules/common/`, and `trigger: glob` with `globs:` for language-specific rules).
+> When copying manually, use collision-safe flattened filenames (such as
+> `common-coding-style.md` and `typescript-coding-style.md`) so language files
+> do not overwrite common rules.
 
 ```bash
-# Create the ECC rule namespace once.
-mkdir -p ~/.claude/rules/ecc
-
-# Install common rules (required for all projects)
-cp -r rules/common ~/.claude/rules/ecc/
-
-# Install language-specific rules based on your project's tech stack
-cp -r rules/typescript ~/.claude/rules/ecc/
-cp -r rules/angular ~/.claude/rules/ecc/
-cp -r rules/vue ~/.claude/rules/ecc/
-cp -r rules/nuxt ~/.claude/rules/ecc/
-cp -r rules/python ~/.claude/rules/ecc/
-cp -r rules/golang ~/.claude/rules/ecc/
-cp -r rules/web ~/.claude/rules/ecc/
-cp -r rules/react-native ~/.claude/rules/ecc/
-cp -r rules/swift ~/.claude/rules/ecc/
-cp -r rules/php ~/.claude/rules/ecc/
-cp -r rules/ruby ~/.claude/rules/ecc/
-cp -r rules/arkts ~/.claude/rules/ecc/
-
-# Attention ! ! ! Configure according to your actual project requirements; the configuration here is for reference only.
-```
-
-For project-local rules, use the same namespace under the project root:
-
-```bash
-mkdir -p .claude/rules/ecc
-cp -r rules/common .claude/rules/ecc/
-cp -r rules/typescript .claude/rules/ecc/
+# Project-local rules (.agents/rules/)
+mkdir -p .agents/rules
+for f in rules/common/*.md; do cp "$f" ".agents/rules/common-$(basename "$f")"; done
+for f in rules/typescript/*.md; do cp "$f" ".agents/rules/typescript-$(basename "$f")"; done
 ```
 
 ## Rules vs Skills

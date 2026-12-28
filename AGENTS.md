@@ -1,16 +1,16 @@
-# ECC — Agent Instructions
+# ECC — Antigravity Agent Instructions
 
-This is a **production-ready AI coding plugin** providing 72 specialized agents, 329 skills, 99 commands, and automated hook workflows for software development.
+This is a **production-ready Antigravity coding plugin** providing 72 specialized agents, 329 skills, 99 commands, and automated lifecycle hook workflows for software development.
 
 **Version:** 2.2.3
 
 ## Core Principles
 
-1. **Agent-First** — Delegate to specialized agents for domain tasks
+1. **Agent-First** — Delegate to specialized agents via `invoke_subagent` (definitions in `agents/` and `.agents/agents/`)
 2. **Test-Driven** — Write tests before implementation, 80%+ coverage required
 3. **Security-First** — Never compromise on security; validate all inputs
 4. **Immutability** — Always create new objects, never mutate existing ones
-5. **Plan Before Execute** — Plan complex features before writing code
+5. **Plan Before Execute** — Plan complex features before writing code (use `/plan` or `ask_question`)
 
 ## Available Agents
 
@@ -89,29 +89,29 @@ This is a **production-ready AI coding plugin** providing 72 specialized agents,
 
 ## Agent Orchestration
 
-Use agents proactively without user prompt:
-- Complex feature requests → **ecc:planner**
-- Code just written/modified → **ecc:code-reviewer**
-- Bug fix or new feature → **ecc:tdd-guide**
-- Architectural decision → **ecc:architect**
-- Security-sensitive code → **ecc:security-reviewer**
-- Brownfield project onboarding → **ecc:spec-miner**
-- Autonomous loops / loop monitoring → **ecc:loop-operator**
-- Harness config reliability and cost → **ecc:harness-optimizer**
-- RAG/retrieval pipeline changes → **ecc:rag-pipeline-reviewer**
-- Performance bottleneck or slow code → **ecc:performance-optimizer**
-- React/JSX changes → **ecc:react-reviewer**
-- Vue changes → **ecc:vue-reviewer**
-- Swift changes → **ecc:swift-reviewer**
-- C# changes → **ecc:csharp-reviewer**
-- PHP changes → **ecc:php-reviewer**
-- Flutter/Dart changes → **ecc:flutter-reviewer**
-- Healthcare/clinical code → **ecc:healthcare-reviewer**
-- UI component design → **ecc:a11y-architect**
-- Open-source release prep → **ecc:opensource-forker** → **ecc:opensource-sanitizer** → **ecc:opensource-packager**
-- Agent output quality check → **ecc:agent-evaluator**
+Use agents proactively without user prompt (via `invoke_subagent`, referencing `.agents/agents/<name>.md` or `agents/<name>.md`):
+- Complex feature requests → **planner**
+- Code just written/modified → **code-reviewer**
+- Bug fix or new feature → **tdd-guide**
+- Architectural decision → **architect**
+- Security-sensitive code → **security-reviewer**
+- Brownfield project onboarding → **spec-miner**
+- Autonomous loops / loop monitoring → **loop-operator**
+- Harness config reliability and cost → **harness-optimizer**
+- RAG/retrieval pipeline changes → **rag-pipeline-reviewer**
+- Performance bottleneck or slow code → **performance-optimizer**
+- React/JSX changes → **react-reviewer**
+- Vue changes → **vue-reviewer**
+- Swift changes → **swift-reviewer**
+- C# changes → **csharp-reviewer**
+- PHP changes → **php-reviewer**
+- Flutter/Dart changes → **flutter-reviewer**
+- Healthcare/clinical code → **healthcare-reviewer**
+- UI component design → **a11y-architect**
+- Open-source release prep → **opensource-forker** → **opensource-sanitizer** → **opensource-packager**
+- Agent output quality check → **agent-evaluator**
 
-Use parallel execution for independent operations — launch multiple agents simultaneously.
+Use parallel `invoke_subagent` calls for independent operations — launch multiple agents simultaneously.
 
 ## Security Guidelines
 
@@ -127,7 +127,7 @@ Use parallel execution for independent operations — launch multiple agents sim
 
 **Secret management:** NEVER hardcode secrets. Use environment variables or a secret manager. Validate required secrets at startup. Rotate any exposed secrets immediately.
 
-**If security issue found:** STOP → use security-reviewer agent → fix CRITICAL issues → rotate exposed secrets → review codebase for similar issues.
+**If security issue found:** STOP → invoke **security-reviewer** → fix CRITICAL issues → rotate exposed secrets → review codebase for similar issues.
 
 ## Coding Style
 
@@ -163,11 +163,11 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ## Development Workflow
 
-1. **Plan** — Use ecc:planner agent, identify dependencies and risks, break into phases
-2. **TDD** — Use ecc:tdd-guide agent, write tests first, implement, refactor
-3. **Review** — Use ecc:code-reviewer agent immediately, address CRITICAL/HIGH issues
+1. **Plan** — Use **planner** (`agents/planner.md`) and `/plan`, identify dependencies and risks, break into phases with `update_steps`
+2. **TDD** — Use **tdd-guide** (`agents/tdd-guide.md`) and `tdd-workflow`, write tests first, implement, refactor
+3. **Review** — Use **code-reviewer** (`agents/code-reviewer.md`), address CRITICAL/HIGH issues
 4. **Capture knowledge in the right place**
-   - Personal debugging notes, preferences, and temporary context → auto memory
+   - Personal debugging notes, preferences, and temporary context → Antigravity memory / ECC Memory Vault
    - Team/project knowledge (architecture decisions, API changes, runbooks) → the project's existing docs structure
    - If the current task already produces the relevant docs or code comments, do not duplicate the same information elsewhere
    - If there is no obvious project doc location, ask before creating a new top-level file
@@ -175,9 +175,9 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ## Workflow Surface Policy
 
-- `skills/` is the canonical workflow surface.
+- `skills/` is the canonical workflow surface (exposed in `.agents/skills.json`).
 - New workflow contributions should land in `skills/` first.
-- `commands/` is a legacy slash-entry compatibility surface and should only be added or updated when a shim is still required for migration or cross-harness parity.
+- `commands/` (projected to `.agents/workflows/`) is the slash-workflow surface for Antigravity `/<workflow>` entry points.
 
 ## Git Workflow
 
@@ -195,24 +195,24 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ## Performance
 
-**Context management:** Avoid last 20% of context window for large refactoring and multi-file features. Lower-sensitivity tasks (single edits, docs, simple fixes) tolerate higher utilization.
+**Context management:** Avoid last 20% of context window for large refactoring and multi-file features. Use `/compact` when needed. Lower-sensitivity tasks (single edits, docs, simple fixes) tolerate higher utilization.
 
-**Build troubleshooting:** Use build-error-resolver agent → analyze errors → fix incrementally → verify after each fix.
+**Build troubleshooting:** Use **build-error-resolver** → analyze errors → fix incrementally → verify after each fix.
 
 ## Project Structure
 
 ```
+.agents/         — Antigravity workspace rules, workflows, skills.json, and agents
+.antigravity-plugin/ — Antigravity plugin manifest and lifecycle hooks
 agents/          — 72 specialized subagents
 skills/          — 329 workflow skills and domain knowledge
 commands/        — 99 slash commands
-hooks/           — Trigger-based automations
-rules/           — Always-follow guidelines (common + per-language)
-scripts/         — Cross-platform Node.js utilities
-mcp-configs/     — 14 MCP server configurations
+hooks/           — Antigravity lifecycle hooks (PreToolUse, PostToolUse, Stop)
+rules/           — Always-on and glob-triggered guidelines (common + per-language)
+scripts/         — Cross-platform Node.js utilities, hook bridge, and memory MCP server
+mcp-configs/     — MCP server configurations (including ecc-memory)
 tests/           — Test suite
 ```
-
-`commands/` remains in the repo for compatibility, but the long-term direction is skills-first.
 
 ## Success Metrics
 

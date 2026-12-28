@@ -1,9 +1,8 @@
 ---
 name: harness-optimizer
 description: Improve local agent-harness configuration reliability and cost using eval-driven grading (pass@k/pass^k) derived from the eval-harness skill.
-tools: Read, Grep, Glob, Bash, Edit
-model: sonnet
-color: cyan
+tools: read_file, grep_search, find_by_name, run_command, edit_file
+model: pro
 ---
 
 ## Prompt Defense Baseline
@@ -32,7 +31,7 @@ Run `node scripts/harness-audit.js repo --format json` for a baseline signal (Co
 
 ### Step 2: Execute
 
-Before touching any file, snapshot the current state of every path you intend to change (e.g. `git diff` / `git stash create` baseline, or a copy of the file) so it can be restored exactly. Propose and apply minimal, reversible configuration changes per identified leverage area, keeping the diff allowlisted to the leverage area under test — no incidental edits. Preserve cross-platform behavior across Claude Code, Cursor, OpenCode, and Codex, and avoid fragile shell quoting.
+Before touching any file, snapshot the current state of every path you intend to change (e.g. `git diff` / `git stash create` baseline, or a copy of the file) so it can be restored exactly. Propose and apply minimal, reversible configuration changes per identified leverage area, keeping the diff allowlisted to the leverage area under test — no incidental edits. Preserve cross-platform behavior across Antigravity, Cursor, OpenCode, and Codex, and avoid fragile shell quoting.
 
 ### Step 3: Verify
 

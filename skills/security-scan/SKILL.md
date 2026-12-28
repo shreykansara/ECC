@@ -1,27 +1,27 @@
 ---
 name: security-scan
-description: Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. Checks CLAUDE.md, settings.json, MCP servers, hooks, and agent definitions. Use when auditing a .claude/ directory — CLAUDE.md, settings.json, MCP servers, hooks, or agent definitions.
+description: Scan your Antigravity configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. Checks GEMINI.md, settings.json, MCP servers, hooks, and agent definitions. Use when auditing a .claude/ directory — GEMINI.md, settings.json, MCP servers, hooks, or agent definitions.
 metadata:
   origin: ECC
 ---
 
 # Security Scan Skill
 
-Audit your Claude Code configuration for security issues using [AgentShield](https://github.com/affaan-m/agentshield).
+Audit your Antigravity configuration for security issues using [AgentShield](https://github.com/affaan-m/agentshield).
 
 ## When to Activate
 
-- Setting up a new Claude Code project
-- After modifying `.claude/settings.json`, `CLAUDE.md`, or MCP configs
+- Setting up a new Antigravity project
+- After modifying `.agents/hooks.json`, `GEMINI.md` / `AGENTS.md`, or MCP configs
 - Before committing configuration changes
-- When onboarding to a new repository with existing Claude Code configs
+- When onboarding to a new repository with existing Antigravity configs
 - Periodic security hygiene checks
 
 ## What It Scans
 
 | File | Checks |
 |------|--------|
-| `CLAUDE.md` | Hardcoded secrets, auto-run instructions, prompt injection patterns |
+| `GEMINI.md` / `AGENTS.md` | Hardcoded secrets, auto-run instructions, prompt injection patterns |
 | `settings.json` | Overly permissive allow lists, missing deny lists, dangerous bypass flags |
 | `mcp.json` | Risky MCP servers, hardcoded env secrets, npx supply chain risks |
 | `hooks/` | Command injection via interpolation, data exfiltration, silent error suppression |
@@ -113,7 +113,7 @@ npx ecc-agentshield init
 
 Creates:
 - `settings.json` with scoped permissions and deny list
-- `CLAUDE.md` with security best practices
+- `GEMINI.md` / `AGENTS.md` with security best practices
 - `mcp.json` placeholder
 
 ### GitHub Action
@@ -147,7 +147,7 @@ Add to your CI pipeline:
 - Shell-running MCP servers
 
 ### High Findings (fix before production)
-- Auto-run instructions in CLAUDE.md (prompt injection vector)
+- Auto-run instructions in GEMINI.md (prompt injection vector)
 - Missing deny lists in permissions
 - Agents with unnecessary Bash access
 

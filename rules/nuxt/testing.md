@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/nuxt.config.*"
-  - "**/server/**/*.ts"
-  - "**/pages/**"
-  - "**/layouts/**"
-  - "**/middleware/**"
+trigger: glob
+globs: "**/nuxt.config.*,**/server/**/*.ts,**/pages/**,**/layouts/**,**/middleware/**"
 ---
 
 # Nuxt Testing

@@ -1,10 +1,6 @@
 ---
-paths:
-  - "**/*.rb"
-  - "**/*.rake"
-  - "**/Gemfile"
-  - "**/Gemfile.lock"
-  - "**/config/routes.rb"
+trigger: glob
+globs: "**/*.rb,**/*.rake,**/Gemfile,**/Gemfile.lock,**/config/routes.rb"
 ---
 # Ruby Hooks
 
